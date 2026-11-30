@@ -292,7 +292,7 @@ the native 60 Hz version.
   stages, the magic swords named as the game's dialogues name them: Azos,
   Soul, Kadum, Igunis (the three last campaigns' sword), then Felippe's
   first and Mihael's, Anna's and Anita's own weapons of those campaigns,
-  Anita's in its purple and its turquoise colours):
+  Anita's in its purple colours and Gerome (Old)'s turquoise one, first taken for Anita's):
   the model and its texture, moved into the hero's
   texture page (the C port matches the decomp tool byte for byte;
   `tests/test_heroswap.py --weapon / --menu-weapon`). Before it
@@ -311,6 +311,8 @@ the native 60 Hz version.
   free: the hero's CLUT block grows up into the page's unused rows. Each
   matches the decomp tool byte for byte (`test_heroswap.py arlen --weapon
   raimun / jeanne / cutlass / broadsword`, Dragon Valor with Raimun's).
+  Lodonya's rapier and the skeletons' bone, held in part 1, joined on
+  2026-11-30 (below).
   **Trails and voices** (2026-11-24, the player's request): each body
   swings with its own sword-trail colours, and Raimun, Old Clovis and
   Lodonya shout with their own voices (attack, hurt, jump and death cries,
@@ -320,7 +322,7 @@ the native 60 Hz version.
   attacks are silent), Old Clovis also on his strong attack and his
   jumps back, and the jump, hurt and death cries stay.
   **Other looks** (2026-11-24, the player's request): Mihael's green look
-  of area 10 and Gerome's look of area 12 are Play as choices of their own,
+  of area 10 and Gerome's look of area 12 ("Gerome (Old)" since 2026-11-30) are Play as choices of their own,
   each with that area's kit (moves, weapon, portrait); a red Mihael picked
   in area 10 is now swapped in too (by the code; area 10 not played yet).
   Each matches the decomp tool byte for byte.
@@ -410,6 +412,32 @@ the native 60 Hz version.
   tall for a hero's page, so its prims' boxes go in one by one (23 of them) when the pieces do not fit. The other
   weapons are placed as before, byte for byte. Against the decomp's references: Arlen, Kodel and the skeleton 26/26;
   Raimun's sword still 26/26. It fits every hero, look and body.
+- **Weapon > Lodonya's rapier, Skeleton's bone, Shalya's falchion, Red broadsword, Thief Boss's axe** (2026-11-30, the player: "can we pick Raimun's sword, Lodonya's,
+  etc.?"). Raimun's was already a choice; Lodonya's was not: the decomp's scan for weapons only read part 2 of each
+  body, and Lodonya, the skeletons, Shalya and the Dragon Valor hold theirs in part 1 (their parts 1 and 2 swapped).
+  `heroswap.py weapons` now reads part 1 too (59 looks, was 52): Lodonya's rapier (a long thin blade, black cross guard)
+  (2/25 file 76 object 0, also in 2/1 and 2/26) and the skeletons' bone (1/5 file 132, also 1/22 and
+  7/26); the Dragon Valor's is Azos's model. A wider survey (every object, any part in the hand region) found three more in
+  part 1 of bodies the scan skips (3 of its 5 joints): Shalya's falchion (2/4, her scene), a red broadsword of a
+  common enemy (4/12, 6/11, chapters 7 to 12) and an axe in 6/1's opening scene (its speakers: Gerome, a Thief and the
+  Thief Boss; the axe taken for the boss's); some 80 more looks sit on other skeletons, whose hand is elsewhere
+  (not offered; `DEVELOPMENT.md`). `kWeapons` gained a part (`--weapon A S FILE OBJ
+  PART` in the decomp). Lodonya's texture showed a second gap: his file 75 uploads a small TIM into the page after the
+  one his sword draws from, and "the last TIM in the page" took the small one; the pick is now the last TIM in the
+  page that holds every texel the weapon draws (else the last, as before). Every earlier weapon builds the same bytes
+  (decomp: 29 saved references and the nine stage heroes' weapons, old code against new). Names by the player (the last three as I proposed them). Against the decomp's
+  references: Arlen with each of the five 26/26, Raimun with Lodonya's 26/26, Arlen with Raimun's and with Clovis (Old)'s still
+  26/26, `default --menu-weapon lodonya` and `--menu-weapon axe` (the last of 19 rows) 10/10, `test_menu.py` 9/9. All five
+  fit every hero, look and body (decomp, 20 of 20 each).
+- **Gerome (Old) visible outside area 12; names** (2026-11-30, the player: "is Gerome (Old) selectable?"). He was,
+  as "Gerome (area 12)", but drawn invisible everywhere else (only his shadow; the same on master): his prims draw
+  from page (576, 256), which only 12/1 and 12/4 load, and the kit carried 12/4's hero page, Anita's sheet. The tests
+  passed because the decomp's reference had the same fault. `kit_rehome` (decomp `rehome`) bakes his page into the
+  hero page and points his prims there; a stale cached kit is read again from disc 2. In 12/1 and 12/4 he is the
+  stage's own (no rebuild). Renamed at the player's word: Play as "Gerome (Old)", his sword "Gerome (Old)'s sword"
+  (was "Anita's turquoise sword": 12/1's hero is him). `gerome12` against the new reference 26/26, with Raimun's
+  sword 26/26, seen in play and on the Status screen; a body and Mihael's look unchanged (25/25); decomp: 57 saved
+  builds unchanged, `selftest` 225/226 as before (`DEVELOPMENT.md`).
 - **Widescreen: the dialogue border to the edges in scenes with a blur** (2026-11-25, the player: "in some places
   the dialogue frame does not reach the end"). With the scene blur on (20 fps), the border's repeat tag ran out before the window was drawn, so the border stopped at the 4:3 edges. The VBlank now tags it again, as it does for the HUD. In 3/1 with the blur forced on, the margins went from bare to bordered. `tests/test_widescreen.py` 11/11.
 - **Clovis (Old)'s charged attack hits twice** (2026-11-25, the player: "why

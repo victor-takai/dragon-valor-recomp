@@ -1781,8 +1781,10 @@ magic sword Igunis has chosen you as its master", held at stage 2 and
 from stage 9 on); then the other models: `felippe` Felippe's first sword
 (4/3..4/13), and the last campaigns' own weapons, `dark` Mihael's (10/1,
 10/4, 10/6, 10/7), `red` Anna's (11/1, 11/4, 11/6, 11/7), `purple`
-Anita's (12/6, 12/7) and `turquoise` Anita's of 12/1 and 12/4 (the purple
-one's design with a turquoise palette, the player's wish; its texture is
+Anita's (12/6, 12/7) and `turquoise` the one of 12/1 and 12/4, "Gerome
+(Old)'s sword" since 2026-11-30 (first called Anita's: those stages' hero is
+Gerome's area-12 look, below; the purple one's design with a turquoise
+palette, the player's wish; its texture is
 on another page of its file 0, VRAM (576, 256): `arm_kit` takes a
 weapon's texels from the TIM its prims draw from, page-relative, and
 gives the moved prims the hero page's tpage, as the decomp tool's `arm`
@@ -1898,7 +1900,8 @@ room 1's scene, file 80, object 0; before he takes Azos). The broadsword is
 out again since the player's test ("it really is the first weapon,
 identical"): in play it looks like Azos; three remain. `weapon_take_obj`
 takes part 2 of that op 3 and the TIM from the file read before it into the
-same buffer (file - 1), the last TIM with a CLUT block in the weapon's page;
+same buffer (file - 1), the last TIM with a CLUT block in the weapon's page
+(since 2026-11-30: the last that holds the weapon's texels, below);
 cached as `weapon_<a>_<s>_f<file>_o<obj>.bin` (the first nine's keys and
 files unchanged). Raimun's sword needs six CLUTs, more than a hero's block
 has free (four to eight): `arm_kit` then grows the block up by the rows it
@@ -1933,6 +1936,62 @@ built before and after: identical). Its geometry is his, 198 vertices.
   the Dragon Valor with Raimun's 21/21; Arlen with Kadum still 21/21. The
   four fit all nine heroes and the Dragon Valor (the decomp tool, every
   pair).
+
+**Weapons held in part 1 (2026-11-30, the player: "can we pick Raimun's
+sword, Lodonya's, etc.?").** The scan above read part 2 of each body only,
+but Lodonya, the skeletons, Shalya and the Dragon Valor hold their sword in
+part 1 (their parts 1 and 2 swapped; `kBodies[].order` `BODY_ORDER_SWAP12`),
+so their weapons were never seen. `heroswap.py weapons` now reads part 1 too
+(59 looks, was 52); new: Lodonya's (`lodonya`: 2/25 room 1's enemy group,
+file 76, object 0, part 1; also in 2/1 and 2/26; 101 vertices, a long thin
+blade with a black cross guard, "Lodonya's rapier" in the menu (the player's
+name), 4 textured prims, page (640, 256), CLUT
+block (640, 503)) and the skeletons' (`skeleton`: 1/5 room 8's enemy group,
+file 132, object 0, part 1; also 1/22 and 7/26; 46 vertices, a bone,
+"Skeleton's bone", page (448, 0)). The Dragon Valor's is Azos's model.
+Shalya's body (2/4 file 80) meets only 3 of the scan's 5 joints, so the scan
+skips her, but her part 1 is a thin 662-unit thing in her hand; a wider
+survey (every object, any part in the hand region) found it and two more on
+near bodies (a chapter-4 enemy's, 4/12 files 108 and 174; 6/1 file 176
+object 1's), and some 80 more on other skeletons (enemies and bosses),
+whose hand is elsewhere (not offered: they would need moving to the hero's
+grip). The three on near bodies are choices too, named by the player:
+`falchion` "Shalya's falchion" (2/4 file 80, object 0, part 1; texture file
+79; a broad curved dark-green blade; also 2/9, 2/16, 2/27), `redsword` "Red
+broadsword" (4/12 file 108, object 0, part 1; texture file 107; a dark-red
+broadsword with a cross guard, held by a common enemy: 4/12, 6/11 and 34
+places in chapters 7 to 12; no dialogue names it) and `axe` "Thief Boss's
+axe" (6/1 file 176, object 1, part 1; texture file 175; a battle axe with a
+long haft; the only place; the scene's speakers are Gerome, "Thief" and
+"Thief Boss", and object 1, the one with the heroes' 14 parts, is taken for
+the boss: not watched in the scene). `kWeapons` has a `part` (2 for the others), `weapon_take_obj` takes
+that part, and the cache keys a part-1 weapon with bit 27 and its part in
+bits 24..26 (`weapon_<a>_<s>_f<file>_o<obj>_p<part>.bin`; the others' keys
+and files unchanged). Lodonya's texture showed a second gap: file 75 uploads
+two TIMs into page (640, 256), his sheet (640, 256, 61 x 104) and then a
+small one (640, 360, 8 x 32), and "the last TIM in the page" took the small
+one. `weapon_tim_pick` (decomp `weapon_texture`) now takes the last TIM in
+the page whose image holds every texel the weapon's prims on it draw
+(`weapon_texel_rect`), else the last in the page as before; it serves the
+stage heroes' weapons (`weapon_take`) too. In the decomp, old code against
+new: the 29 saved weapon references and the nine stage heroes' weapons
+(Arlen with each), the same bytes.
+- **Checked** on build-debug against the decomp's references (`heroswap.py
+  build 2 1 1 7 --prune --weapon 2 25 76 0 1` / `--weapon 1 5 132 0 1`;
+  `build 0 1 1 7 --prune --body raimun --weapon 2 25 76 0 1`): Arlen with
+  Lodonya's rapier 26/26 (file 0 439788 B, pack 263848 B, 1 island, 1 CLUT),
+  Arlen with the skeleton's bone 26/26, Raimun with Lodonya's 26/26; Arlen
+  with Raimun's sword and with the long sword still 26/26; `default
+  --menu-weapon lodonya` 10/10 (menu row 15 of 16); `test_menu.py` 9/9. The
+  decomp tool builds both into the nine heroes, the two looks and the nine
+  bodies (20 of 20 each).
+- **Checked** (the three on near bodies): Arlen with the falchion (`--weapon
+  2 4 80 0 1`; 4 islands, 4 CLUTs), the red broadsword (`4 12 108 0 1`; 3
+  and 3) and the axe (`6 1 176 1 1`; 4 and 4) 26/26 each; `default
+  --menu-weapon axe` (row 19 of 19) 10/10. Each builds into the nine heroes,
+  the two looks and the nine bodies (decomp, 20 of 20). Pictures of each in
+  Arlen's hand (present_shot during the test's play) were how the player
+  named them.
 
 **Old Clovis and the cache's place (2026-11-23, the player's play test).**
 The player asked to play Old Clovis, whom Kodel fights in chapter 3, whose
@@ -2306,10 +2365,11 @@ has its own colour effect on the sword", "and the voices").**
 red").** Two heroes wear another look in another area, model, moves, voice,
 portrait and weapon of that area's kit: Mihael in area 10 (green and gold,
 the dark sword; area 8's, his kit, is red with the crystal one) and Gerome
-in 12/1..12/6 (a white lock, a brown vest, the turquoise sword; from 12/9
-the hero is Anita, as 9/1's). They are Play as choices `mihael10` ("Mihael
-(area 10)", kit from 10/1) and `gerome12` ("Gerome (area 12)", from 12/4:
-12/1 carries no hero texture), after the nine heroes in the menu and at
+in 12/1 and 12/4 (a white lock, a brown vest, the turquoise sword; 12/2's
+hero is Anita as 9/1's, 12/6 and 12/9 on another Anita). They are Play as choices `mihael10` ("Mihael
+(area 10)", kit from 10/1) and `gerome12` ("Gerome (Old)" since 2026-11-30,
+the player's name; first "Gerome (area 12)"; from 12/4: 12/1 carries no
+hero texture), after the nine heroes in the menu and at
 the end of the plugin's list (`LOOK_FIRST`, `kLookOf`), and play their
 hero's part (`g_Hero.index` 7 / 5; Moves locked). Anna's two areas (7, 11)
 show the same look. Their kits and walkers are cached by value
@@ -2330,6 +2390,41 @@ byte for byte in RAM) there only when the look is the choice.
   with the right index. Not seen: the Moves row locked on screen (the debug
   window has no size to capture), a stage of area 10 or 12 played with a
   look, the red Mihael in area 10.
+
+**Gerome (Old) was invisible outside area 12 (fixed 2026-11-30, the
+player's question "is Gerome (Old) selectable?").** Pictures of him in 1/7
+showed only his shadow and a few purple pixels, with the plugin of master
+as with this one; every check above passed because the decomp's reference
+had the same fault. Of the 226 action stages, 12/1 and 12/4 alone have a
+hero whose prims do not draw from the hero page: all 370 of his textured
+prims draw from page (576, 256) (their per-part counts are 6/1's Gerome's),
+which only those stages load, and 12/4's file 0 puts Anita's sheet in the
+hero page. The kit carried that page (Anita's) and his prims still pointed
+at (576, 256): empty elsewhere, so nothing was drawn. `kit_rehome` (the
+decomp's `heroswap.py rehome`) bakes his page into the hero page as a
+body's is baked (`page_bake`, now shared with `body_bake`: the image from
+that page's top row to his prims' last texel row at (384, 0), 64 x 144;
+his 13 CLUTs in the last rows) and points his prims there; his weld lists
+stay (they are his). It runs after every `kit_build` and does nothing for
+the other heroes. `kit_load` lets a cached kit that still draws off the
+hero page go, and the disc is read again (disc 2, from the launcher's disc
+list; the tests pass `--prime-disc2`). In 12/1 and 12/4 the look with its
+own weapon is the stage's own (`stage_look`: no rebuild), since his baked
+page would replace the stage's hero page (Anita's sheet); the decomp does
+not rehome into a stage whose hero draws from the same page unless a weapon
+changes the hero. Names (the player's, 2026-11-30): Play as "Gerome (Old)",
+as "Clovis (Old)"; his sword "Gerome (Old)'s sword" (`turquoise`, first
+"Anita's turquoise sword").
+- **Checked** on build-debug from test state 10 against the decomp's new
+  references: `gerome12 --prime-disc2 --ref 12-4_to_1-7` 26/26 (the hero page
+  (384, 0, 64, 144) and CLUTs (384, 243, 64, 13) byte for byte), `gerome12
+  --weapon raimun --ref 12-4_w1-20-f84o0_to_1-7` 26/26; pictures of him in
+  play with his sword and with Raimun's, his portrait and name on the Status
+  screen. Unchanged: a body (`raimun --ref 0-1_raimun_to_1-7`) 25/25, the
+  other look (`mihael10 --ref 10-1_to_1-7`) 25/25. Decomp: 57 saved
+  reference builds the same bytes with the old code and the new, the two of
+  12/4 changed; `selftest` 225 of 226 as before (12/1 has no hero texture of
+  its own). Not seen: 12/1 or 12/4 played with him chosen.
 
 History: 1.0.0 (2026-11-16) served per-stage folders written by the decomp
 tool (`heroswap.py build SRC_A SRC_S DST_A DST_S`); 2.0.0 does the rebuild

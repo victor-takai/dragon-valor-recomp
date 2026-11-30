@@ -85,7 +85,7 @@ const int kTextureFilterValues[] = {PSX_TEXTURE_FILTER_NEAREST, PSX_TEXTURE_FILT
 /* dragonvalor.heroswap's `hero` option: index 0 = each stage's own hero. */
 const char* const kPlayAsChoices[] = {"Each stage's own", "Clovis", "Arlen", "Kodel", "Felippe",
                                       "Phillip", "Gerome", "Anna", "Mihael", "Anita", "Mihael (area 10)",
-                                      "Gerome (area 12)", "Dragon Valor",
+                                      "Gerome (Old)", "Dragon Valor",
                                       "Clovis (Old)", "Skeleton", "Raimun", "Lodonya", "Shalya", "Fannah", "Jeanne",
                                       "Phillip (Kadum)"};
 const char* const kPlayAsValues[] = {"stage", "clovis", "arlen", "kodel", "felippe",
@@ -103,11 +103,14 @@ const char* const kPlayAsValues[] = {"stage", "clovis", "arlen", "kodel", "felip
  * weapon models (kWeapons in dragonvalor_heroswap.c). */
 const char* const kWeaponChoices[] = {"The hero's own", "Azos", "Soul", "Kadum", "Igunis", "Felippe's first sword",
                                       "Mihael's dark sword", "Anna's red weapon", "Anita's purple sword",
-                                      "Anita's turquoise sword", "Raimun's sword", "Jeanne's crystal sword",
-                                      "Kodel's cutlass", "Clovis (Old)'s long sword"};
+                                      "Gerome (Old)'s sword", "Raimun's sword", "Jeanne's crystal sword",
+                                      "Kodel's cutlass", "Clovis (Old)'s long sword", "Lodonya's rapier",
+                                      "Skeleton's bone", "Shalya's falchion",
+                                      "Red broadsword", "Thief Boss's axe"};
 const char* const kWeaponValues[] = {"hero", "azos", "soul", "kadum", "igunis", "felippe", "dark", "red", "purple",
-                                     "turquoise", "raimun", "jeanne", "cutlass", "longsword"};
-#define DV_WEAPON_CHOICES 14
+                                     "turquoise", "raimun", "jeanne", "cutlass", "longsword", "lodonya", "skeleton",
+                                     "falchion", "redsword", "axe"};
+#define DV_WEAPON_CHOICES 19
 #define DV_KEY_MOVES       "dv.heroswap.moves"
 /* dragonvalor.heroswap's `moves` option: whose kit (moves, voice) the
  * characters from the Dragon Valor on wear; index 0 = the prologue Clovis's,
@@ -189,13 +192,13 @@ const RecompRuntimeUiItem kItems[] = {
 
     {DV_KEY_PLAY_AS, "Hero", "Play as",
      "The hero of every action stage: model, moves, voice, portrait and name, story scenes included. "
-     "Mihael (area 10) and Gerome (area 12) are their other look, with that area's moves and weapon. "
+     "Mihael (area 10) and Gerome (Old) are their other look, with that area's moves and weapon. "
      "The Dragon Valor and the characters after him wear the moves set in Moves. "
      "Pick one with Left / Right, then confirm it.",
      RECOMP_RUNTIME_UI_CHOICE, 0, DV_PLAY_AS_CHOICES - 1, 1, kPlayAsChoices, DV_PLAY_AS_CHOICES, nullptr},
     {DV_KEY_WEAPON, "Hero", "Weapon",
-     "The sword the hero holds (its look: damage and moves stay the hero's). Kadum, Igunis and the last "
-     "four are read from disc 2 once it has been started. Pick one, then confirm it.",
+     "The sword the hero holds (its look: damage and moves stay the hero's). Kadum, Igunis, Mihael's, "
+     "Anna's, Anita's and Gerome (Old)'s are read from disc 2 once it has been started. Pick one, then confirm it.",
      RECOMP_RUNTIME_UI_CHOICE, 0, DV_WEAPON_CHOICES - 1, 1, kWeaponChoices, DV_WEAPON_CHOICES, nullptr},
     {DV_KEY_MOVES, "Hero", "Moves",
      "Whose moves and voice the characters from the Dragon Valor to Phillip (Kadum) have: Clovis (Young), "
