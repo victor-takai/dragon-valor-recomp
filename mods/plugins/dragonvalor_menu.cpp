@@ -104,10 +104,11 @@ const char* const kPlayAsValues[] = {"stage", "clovis", "arlen", "kodel", "felip
 const char* const kWeaponChoices[] = {"The hero's own", "Azos", "Soul", "Kadum", "Igunis", "Felippe's first sword",
                                       "Mihael's dark sword", "Anna's red weapon", "Anita's purple sword",
                                       "Anita's turquoise sword", "Raimun's sword", "Jeanne's crystal sword",
-                                      "Kodel's cutlass", "Clovis (Old)'s long sword"};
+                                      "Kodel's cutlass", "Clovis (Old)'s long sword", "Lodonya's rapier",
+                                      "Skeleton's bone"};
 const char* const kWeaponValues[] = {"hero", "azos", "soul", "kadum", "igunis", "felippe", "dark", "red", "purple",
-                                     "turquoise", "raimun", "jeanne", "cutlass", "longsword"};
-#define DV_WEAPON_CHOICES 14
+                                     "turquoise", "raimun", "jeanne", "cutlass", "longsword", "lodonya", "skeleton"};
+#define DV_WEAPON_CHOICES 16
 #define DV_KEY_MOVES       "dv.heroswap.moves"
 /* dragonvalor.heroswap's `moves` option: whose kit (moves, voice) the
  * characters from the Dragon Valor on wear; index 0 = the prologue Clovis's,
@@ -194,8 +195,8 @@ const RecompRuntimeUiItem kItems[] = {
      "Pick one with Left / Right, then confirm it.",
      RECOMP_RUNTIME_UI_CHOICE, 0, DV_PLAY_AS_CHOICES - 1, 1, kPlayAsChoices, DV_PLAY_AS_CHOICES, nullptr},
     {DV_KEY_WEAPON, "Hero", "Weapon",
-     "The sword the hero holds (its look: damage and moves stay the hero's). Kadum, Igunis and the last "
-     "four are read from disc 2 once it has been started. Pick one, then confirm it.",
+     "The sword the hero holds (its look: damage and moves stay the hero's). Kadum, Igunis, Mihael's, "
+     "Anna's and Anita's are read from disc 2 once it has been started. Pick one, then confirm it.",
      RECOMP_RUNTIME_UI_CHOICE, 0, DV_WEAPON_CHOICES - 1, 1, kWeaponChoices, DV_WEAPON_CHOICES, nullptr},
     {DV_KEY_MOVES, "Hero", "Moves",
      "Whose moves and voice the characters from the Dragon Valor to Phillip (Kadum) have: Clovis (Young), "

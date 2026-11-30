@@ -186,31 +186,46 @@ static int game_hero(int h)
  * Clovis's long sword, part 2 of 3/17 file 76's object 0 (his enemy group),
  * its texture in file 75. Its 54 prims of his sheet chain into one island
  * of 64 x 192 texels, taller than any hero page's free room, so it goes in
- * box by box (weapon_boxes, below): it fits every hero, look and body. */
-#define WEAPON_COUNT 13
+ * box by box (weapon_boxes, below): it fits every hero, look and body.
+ * The last two (2026-11-30, the player: "Lodonya's sword"): the bodies
+ * with their sword in part 1 and their chest in part 2 (Lodonya, the
+ * skeleton, Shalya, the Dragon Valor) were missed by the first scan, which
+ * looked at part 2 only; decomp `heroswap.py weapons` now looks at part 1
+ * too and found Lodonya's rapier (2/25 file 76's object 0, his enemy
+ * group; texture in file 75, page (640, 256): a long thin blade with a
+ * black cross guard) and the skeletons' bone (1/5 file 132, chapter 1's;
+ * texture in file 131); names by the player. The Dragon Valor's is Azos's
+ * look. (Shalya's part 1, a thin thing in her hand, was missed: her body
+ * meets only 3 of the scan's 5 joints; not offered yet.) */
+#define WEAPON_COUNT 15
 #define WEAPON_CUTLASS 11
-static const struct { const char* id; const char* name; int area, stage, file, obj; } kWeapons[WEAPON_COUNT] = {
-    {"azos",       "Azos",                    1, 1, 0, 0},
-    {"soul",       "Soul",                    4, 15, 0, 0},
-    {"kadum",      "Kadum",                   8, 1, 0, 0},
-    {"igunis",     "Igunis",                  10, 2, 0, 0},
-    {"felippe",    "Felippe's first sword",   4, 3, 0, 0},
-    {"dark",       "Mihael's dark sword",     10, 1, 0, 0},
-    {"red",        "Anna's red weapon",       11, 1, 0, 0},
-    {"purple",     "Anita's purple sword",    12, 6, 0, 0},
-    {"turquoise",  "Anita's turquoise sword", 12, 1, 0, 0},
-    {"raimun",     "Raimun's sword",          1, 20, 84, 0},
-    {"jeanne",     "Jeanne's crystal sword",  4, 1, 80, 2},
-    {"cutlass",    "Kodel's cutlass",         3, 1, 80, 0},
-    {"longsword",  "Clovis (Old)'s long sword", 3, 17, 76, 0},
+#define DV_WEAPON_NODE  2u
+static const struct { const char* id; const char* name; int area, stage, file, obj, part; } kWeapons[WEAPON_COUNT] = {
+    {"azos",       "Azos",                    1, 1, 0, 0, 2},
+    {"soul",       "Soul",                    4, 15, 0, 0, 2},
+    {"kadum",      "Kadum",                   8, 1, 0, 0, 2},
+    {"igunis",     "Igunis",                  10, 2, 0, 0, 2},
+    {"felippe",    "Felippe's first sword",   4, 3, 0, 0, 2},
+    {"dark",       "Mihael's dark sword",     10, 1, 0, 0, 2},
+    {"red",        "Anna's red weapon",       11, 1, 0, 0, 2},
+    {"purple",     "Anita's purple sword",    12, 6, 0, 0, 2},
+    {"turquoise",  "Anita's turquoise sword", 12, 1, 0, 0, 2},
+    {"raimun",     "Raimun's sword",          1, 20, 84, 0, 2},
+    {"jeanne",     "Jeanne's crystal sword",  4, 1, 80, 2, 2},
+    {"cutlass",    "Kodel's cutlass",         3, 1, 80, 0, 2},
+    {"longsword",  "Clovis (Old)'s long sword", 3, 17, 76, 0, 2},
+    {"lodonya",    "Lodonya's rapier",        2, 25, 76, 0, 1},
+    {"skeleton",   "Skeleton's bone",         1, 5, 132, 0, 1},
 };
-/* The cache key of a weapon model (the first nine's as before). */
+/* The cache key of a weapon model (the part-2 ones' as before; a part-1
+ * weapon sets bit 27 and its part in bits 24..26: room files stay below
+ * 256). */
 static uint32_t weapon_key(int w)
 {
     return (uint32_t)(kWeapons[w].area << 8 | kWeapons[w].stage) | (uint32_t)kWeapons[w].file << 16 |
-           (uint32_t)kWeapons[w].obj << 28;
+           (uint32_t)kWeapons[w].obj << 28 |
+           (kWeapons[w].part == (int)DV_WEAPON_NODE ? 0u : (0x8u | (uint32_t)kWeapons[w].part) << 24);
 }
-#define DV_WEAPON_NODE  2u
 
 /* g_Hero.index during an area's chapter: ChapterInit writes g_HeroByArea,
  * ChapterStashMerge 8 in area 12 (decomp src/main/exeB_stats.c). */
@@ -1015,9 +1030,10 @@ static uint8_t* disc_data_cdr(int disc, uint32_t* size, uint32_t* key)
 
 /* A weapon model from its stage's file 0 and action pack (tools/heroswap.py
  * arm / weapon_texture take the same): node 2's prims and verts, and the
- * TIM they draw from, the last 4-bit TIM with a CLUT block of file 0's
- * chain in the page of the first textured prim's tpage (the hero page,
- * but Anita's 12/1-12/4 weapon is drawn from page (576, 256)). */
+ * TIM they draw from, of file 0's chain the 4-bit TIM with a CLUT block in
+ * the page of the first textured prim's tpage (the hero page, but Anita's
+ * 12/1-12/4 weapon is drawn from page (576, 256)) that weapon_tim_pick
+ * names. */
 /* The tpage bits 0..4 of a prim table's first textured prim (records 0..3 in
  * order; its second u / v word: word 5 of FT3 / FT4, 6 of GT3 / GT4), or
  * 0xFFFFFFFF. */
@@ -1034,36 +1050,59 @@ static uint32_t first_tpage(const uint8_t* tab, uint32_t len)
     return 0xFFFFFFFFu;
 }
 
-/* A character's weapon (kWeapons with a file): part 2 of the obj-th op 3 of
- * room file fo, its TIM from file ft (the one before it): in the last entry
- * of ft that has one, the last TIM with a CLUT block in the weapon's page
- * (decomp tools/heroswap.py weapon_source, the reference). */
-static int weapon_take_obj(WKit* w, const uint8_t* fo, uint32_t lo, int obj, const uint8_t* ft, uint32_t lt)
+/* The VRAM rect (x0, y0, x1, y1, inclusive) of the texels a weapon's
+ * textured prims on page tp draw; 0 if none (defined with prim_box). */
+static int weapon_texel_rect(const uint8_t* tab, uint32_t len, uint32_t tp, int rect[4]);
+
+/* Of a chain's TIMs, the one a weapon's prims draw from (decomp
+ * weapon_texture): the last with a CLUT block in page tp whose image holds
+ * every texel of `rect`, else the last in that page (Lodonya's rapier: a
+ * small TIM goes up after the one that holds it); -1 if none is in it. */
+static int weapon_tim_pick(const Tim* t, int nt, uint32_t tp, const int rect[4])
+{
+    int j, found = -1, holds = -1;
+    for (j = 0; j < nt; j++)
+        if (t[j].has_clut && t[j].image[0] / 64 == (tp & 0xF) && t[j].image[1] / 256 == ((tp >> 4) & 1)) {
+            found = j;
+            if (rect && t[j].image[0] <= rect[0] && rect[2] < t[j].image[0] + t[j].image[2] &&
+                t[j].image[1] <= rect[1] && rect[3] < t[j].image[1] + t[j].image[3])
+                holds = j;
+        }
+    return holds >= 0 ? holds : found;
+}
+
+/* A character's weapon (kWeapons with a file): part `part` (2, or 1 for the
+ * bodies with their sword there) of the obj-th op 3 of room file fo, its TIM
+ * from file ft (the one before it): of the last entry of ft that has one, the
+ * TIM weapon_tim_pick names (decomp tools/heroswap.py weapon_source, the
+ * reference). */
+static int weapon_take_obj(WKit* w, const uint8_t* fo, uint32_t lo, int obj, int part, const uint8_t* ft, uint32_t lt)
 {
     static Ct co, ctx;
     static Prog p;
     static Tim t[64];
     const uint8_t* e0;
     uint32_t pe, ve, node, tp, i, last = 0, lastlen = 0, lastent = 0;
-    int j, k = 0, nt;
+    int j, k = 0, nt, rect[4], have;
+    if (part < 0 || part >= 14) return 0;
     if (!ct_parse(&co, fo, lo) || !prog_walk(&p, CT_E(&co, 0), CT_L(&co, 0))) return 0;
     e0 = CT_E(&co, 0);
     for (j = 0; j < p.nops; j++)
         if (p.ops[j].op == 3 && k++ == obj) break;
     if (j == p.nops || le32(e0 + p.ops[j].pos + 12) != 14) return 0;
-    node = p.ops[j].pos + 16 + DV_WEAPON_NODE * DV_NODE;
+    node = p.ops[j].pos + 16 + (uint32_t)part * DV_NODE;
     pe = le32(e0 + node + 0x68);
     ve = le32(e0 + node + 0x6C);
     if (!pe || pe >= co.n || !ve || ve >= co.n || CT_L(&co, pe) < 17 * 16) return 0;
     if ((tp = first_tpage(CT_E(&co, pe), CT_L(&co, pe))) == 0xFFFFFFFFu || !ct_parse(&ctx, ft, lt)) return 0;
+    have = weapon_texel_rect(CT_E(&co, pe), CT_L(&co, pe), tp, rect);
     for (i = 0; i < ctx.n; i++) {
         nt = tim_chain(CT_E(&ctx, i), CT_L(&ctx, i), t, 64, NULL);
-        for (j = 0; j < nt; j++)
-            if (t[j].has_clut && t[j].image[0] / 64 == (tp & 0xF) && t[j].image[1] / 256 == ((tp >> 4) & 1)) {
-                last = t[j].start;
-                lastlen = t[j].end - t[j].start;
-                lastent = i;
-            }
+        if ((j = weapon_tim_pick(t, nt, tp, have ? rect : NULL)) >= 0) {
+            last = t[j].start;
+            lastlen = t[j].end - t[j].start;
+            lastent = i;
+        }
     }
     if (!lastlen) return 0;
     w->prims.n = w->verts.n = w->page.n = 0;
@@ -1079,7 +1118,7 @@ static int weapon_take(WKit* w, const uint8_t* f0, uint32_t l0, const uint8_t* f
     static Ct c0, cp;
     static Tim tims[64];
     uint32_t vab, te, pe, ve, last = 0, lastlen = 0, tp = 0xFFFFFFFFu, w1;
-    int nt, j, r;
+    int nt, j, r, rect[4], have;
     if (!ct_parse(&cp, f1, l1) || !ct_parse(&c0, f0, l0) || !file0_parts(&c0, &vab, &te)) return 0;
     pe = le32(CT_E(&cp, 0) + 16 + DV_WEAPON_NODE * DV_NODE + 0x68);
     ve = le32(CT_E(&cp, 0) + 16 + DV_WEAPON_NODE * DV_NODE + 0x6C);
@@ -1095,11 +1134,11 @@ static int weapon_take(WKit* w, const uint8_t* f0, uint32_t l0, const uint8_t* f
     }
     if (tp == 0xFFFFFFFFu) return 0;
     nt = tim_chain(CT_E(&c0, te), CT_L(&c0, te), tims, 64, NULL);
-    for (j = 0; j < nt; j++)
-        if (tims[j].has_clut && tims[j].image[0] / 64 == (tp & 0xF) && tims[j].image[1] / 256 == ((tp >> 4) & 1)) {
-            last = tims[j].start;
-            lastlen = tims[j].end - tims[j].start;
-        }
+    have = weapon_texel_rect(CT_E(&cp, pe), CT_L(&cp, pe), tp, rect);
+    if ((j = weapon_tim_pick(tims, nt, tp, have ? rect : NULL)) >= 0) {
+        last = tims[j].start;
+        lastlen = tims[j].end - tims[j].start;
+    }
     if (!lastlen) return 0;
     w->prims.n = w->verts.n = w->page.n = 0;
     if (!buf_put(&w->prims, CT_E(&cp, pe), CT_L(&cp, pe)) || !buf_put(&w->verts, CT_E(&cp, ve), CT_L(&cp, ve)) ||
@@ -1293,7 +1332,7 @@ static int disc_scan(int disc)
                         uint32_t lo = 0, lt = 0;
                         const uint8_t *fo = nf > wf ? cdr_file(&d, idx, starts[wf], counts[wf], &lo) : NULL;
                         const uint8_t *ft = nf > wf ? cdr_file(&d, idx, starts[wf - 1], counts[wf - 1], &lt) : NULL;
-                        ok = fo && ft && weapon_take_obj(&s_wkits[h], fo, lo, kWeapons[h].obj, ft, lt);
+                        ok = fo && ft && weapon_take_obj(&s_wkits[h], fo, lo, kWeapons[h].obj, kWeapons[h].part, ft, lt);
                     }
                     if (!ok) fprintf(stderr, "%s: no %s from %d/%d\n", DV_HS_PLUGIN, kWeapons[h].name, area, stage);
                 }
@@ -1543,10 +1582,14 @@ static int body_load(int b)
 #define DV_WEAPON_MAGIC 0x57485644u   /* "DVHW" */
 #define DV_WEAPON_VER   1u
 
-/* weapon_<area>_<stage>.bin, a character's weapon_<area>_<stage>_f<file>_o<obj>.bin */
+/* weapon_<area>_<stage>.bin, a character's weapon_<area>_<stage>_f<file>_o<obj>.bin
+ * (_p<part> after it when the weapon is not its part 2) */
 static void weapon_path(char* path, size_t n, int w)
 {
-    if (kWeapons[w].file)
+    if (kWeapons[w].file && kWeapons[w].part != (int)DV_WEAPON_NODE)
+        cache_file(path, n, "weapon_%d_%d_f%d_o%d_p%d.bin", kWeapons[w].area, kWeapons[w].stage,
+                 kWeapons[w].file, kWeapons[w].obj, kWeapons[w].part);
+    else if (kWeapons[w].file)
         cache_file(path, n, "weapon_%d_%d_f%d_o%d.bin", kWeapons[w].area, kWeapons[w].stage,
                  kWeapons[w].file, kWeapons[w].obj);
     else
@@ -2235,6 +2278,24 @@ static void prim_box(const uint8_t* tab, const TexPrim* p, PBox* b)
         if (j == 0) b->clut = (uint16_t)(w >> 16);
         if (j == 1) b->tpage = (uint8_t)((w >> 16) & 0x1F);
     }
+}
+
+static int weapon_texel_rect(const uint8_t* tab, uint32_t len, uint32_t tp, int rect[4])
+{
+    static TexPrim tpr[DV_MAX_TPRIMS];
+    PBox b;
+    int n = tex_prims(tab, len, tpr, DV_MAX_TPRIMS), i, any = 0;
+    const int px = (int)(tp & 0xF) * 64, py = (int)((tp >> 4) & 1) * 256;
+    for (i = 0; i < n; i++) {
+        prim_box(tab, &tpr[i], &b);
+        if (b.tpage != tp) continue;
+        if (!any || px + b.u0 / 4 < rect[0]) rect[0] = px + b.u0 / 4;
+        if (!any || py + b.v0 < rect[1]) rect[1] = py + b.v0;
+        if (!any || px + b.u1 / 4 > rect[2]) rect[2] = px + b.u1 / 4;
+        if (!any || py + b.v1 > rect[3]) rect[3] = py + b.v1;
+        any = 1;
+    }
+    return any;
 }
 
 /* The hero page's TIM (hero: image at (384, 0), CLUTs below it), or any

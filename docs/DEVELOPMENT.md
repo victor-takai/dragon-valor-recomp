@@ -1898,7 +1898,8 @@ room 1's scene, file 80, object 0; before he takes Azos). The broadsword is
 out again since the player's test ("it really is the first weapon,
 identical"): in play it looks like Azos; three remain. `weapon_take_obj`
 takes part 2 of that op 3 and the TIM from the file read before it into the
-same buffer (file - 1), the last TIM with a CLUT block in the weapon's page;
+same buffer (file - 1), the last TIM with a CLUT block in the weapon's page
+(since 2026-11-30: the last that holds the weapon's texels, below);
 cached as `weapon_<a>_<s>_f<file>_o<obj>.bin` (the first nine's keys and
 files unchanged). Raimun's sword needs six CLUTs, more than a hero's block
 has free (four to eight): `arm_kit` then grows the block up by the rows it
@@ -1933,6 +1934,45 @@ built before and after: identical). Its geometry is his, 198 vertices.
   the Dragon Valor with Raimun's 21/21; Arlen with Kadum still 21/21. The
   four fit all nine heroes and the Dragon Valor (the decomp tool, every
   pair).
+
+**Weapons held in part 1 (2026-11-30, the player: "can we pick Raimun's
+sword, Lodonya's, etc.?").** The scan above read part 2 of each body only,
+but Lodonya, the skeletons, Shalya and the Dragon Valor hold their sword in
+part 1 (their parts 1 and 2 swapped; `kBodies[].order` `BODY_ORDER_SWAP12`),
+so their weapons were never seen. `heroswap.py weapons` now reads part 1 too
+(59 looks, was 52); new: Lodonya's (`lodonya`: 2/25 room 1's enemy group,
+file 76, object 0, part 1; also in 2/1 and 2/26; 101 vertices, a long thin
+blade with a black cross guard, "Lodonya's rapier" in the menu (the player's
+name), 4 textured prims, page (640, 256), CLUT
+block (640, 503)) and the skeletons' (`skeleton`: 1/5 room 8's enemy group,
+file 132, object 0, part 1; also 1/22 and 7/26; 46 vertices, a bone,
+"Skeleton's bone", page (448, 0)). The Dragon Valor's is Azos's model.
+Shalya's body (2/4 file 80) meets only 3 of the scan's 5 joints, so the scan
+skips her, but her part 1 is a thin 662-unit thing in her hand; a wider
+survey (every object, any part in the hand region) found it and two more on
+near bodies (a chapter-4 enemy's, 4/12 files 108 and 174; 6/1 file 176
+object 1's), not offered yet, and some 80 more on other skeletons (enemies
+and bosses), whose hand is elsewhere. `kWeapons` has a `part` (2 for the others), `weapon_take_obj` takes
+that part, and the cache keys a part-1 weapon with bit 27 and its part in
+bits 24..26 (`weapon_<a>_<s>_f<file>_o<obj>_p<part>.bin`; the others' keys
+and files unchanged). Lodonya's texture showed a second gap: file 75 uploads
+two TIMs into page (640, 256), his sheet (640, 256, 61 x 104) and then a
+small one (640, 360, 8 x 32), and "the last TIM in the page" took the small
+one. `weapon_tim_pick` (decomp `weapon_texture`) now takes the last TIM in
+the page whose image holds every texel the weapon's prims on it draw
+(`weapon_texel_rect`), else the last in the page as before; it serves the
+stage heroes' weapons (`weapon_take`) too. In the decomp, old code against
+new: the 29 saved weapon references and the nine stage heroes' weapons
+(Arlen with each), the same bytes.
+- **Checked** on build-debug against the decomp's references (`heroswap.py
+  build 2 1 1 7 --prune --weapon 2 25 76 0 1` / `--weapon 1 5 132 0 1`;
+  `build 0 1 1 7 --prune --body raimun --weapon 2 25 76 0 1`): Arlen with
+  Lodonya's rapier 26/26 (file 0 439788 B, pack 263848 B, 1 island, 1 CLUT),
+  Arlen with the skeleton's bone 26/26, Raimun with Lodonya's 26/26; Arlen
+  with Raimun's sword and with the long sword still 26/26; `default
+  --menu-weapon lodonya` 10/10 (menu row 15 of 16); `test_menu.py` 9/9. The
+  decomp tool builds both into the nine heroes, the two looks and the nine
+  bodies (20 of 20 each).
 
 **Old Clovis and the cache's place (2026-11-23, the player's play test).**
 The player asked to play Old Clovis, whom Kodel fights in chapter 3, whose

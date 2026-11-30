@@ -311,6 +311,8 @@ the native 60 Hz version.
   free: the hero's CLUT block grows up into the page's unused rows. Each
   matches the decomp tool byte for byte (`test_heroswap.py arlen --weapon
   raimun / jeanne / cutlass / broadsword`, Dragon Valor with Raimun's).
+  Lodonya's rapier and the skeletons' bone, held in part 1, joined on
+  2026-11-30 (below).
   **Trails and voices** (2026-11-24, the player's request): each body
   swings with its own sword-trail colours, and Raimun, Old Clovis and
   Lodonya shout with their own voices (attack, hurt, jump and death cries,
@@ -410,6 +412,20 @@ the native 60 Hz version.
   tall for a hero's page, so its prims' boxes go in one by one (23 of them) when the pieces do not fit. The other
   weapons are placed as before, byte for byte. Against the decomp's references: Arlen, Kodel and the skeleton 26/26;
   Raimun's sword still 26/26. It fits every hero, look and body.
+- **Weapon > Lodonya's rapier and Skeleton's bone** (2026-11-30, the player: "can we pick Raimun's sword, Lodonya's,
+  etc.?"). Raimun's was already a choice; Lodonya's was not: the decomp's scan for weapons only read part 2 of each
+  body, and Lodonya, the skeletons, Shalya and the Dragon Valor hold theirs in part 1 (their parts 1 and 2 swapped).
+  `heroswap.py weapons` now reads part 1 too (59 looks, was 52): Lodonya's rapier (a long thin blade, black cross guard)
+  (2/25 file 76 object 0, also in 2/1 and 2/26) and the skeletons' bone (1/5 file 132, also 1/22 and
+  7/26); the Dragon Valor's is Azos's model. Not offered yet: Shalya's, a chapter-4 enemy's and one in 6/1's scene,
+  on bodies the scan skips (3 of its 5 joints), and some 80 on other skeletons (`DEVELOPMENT.md`). `kWeapons` gained a part (`--weapon A S FILE OBJ
+  PART` in the decomp). Lodonya's texture showed a second gap: his file 75 uploads a small TIM into the page after the
+  one his sword draws from, and "the last TIM in the page" took the small one; the pick is now the last TIM in the
+  page that holds every texel the weapon draws (else the last, as before). Every earlier weapon builds the same bytes
+  (decomp: 29 saved references and the nine stage heroes' weapons, old code against new). Names by the player: Lodonya's rapier, Skeleton's bone. Against the decomp's
+  references: Arlen with each 26/26, Raimun with Lodonya's 26/26, Arlen with Raimun's and with Clovis (Old)'s still
+  26/26, `default --menu-weapon lodonya` 10/10, `test_menu.py` 9/9. Both fit every hero, look and body (decomp, 20
+  of 20 each).
 - **Widescreen: the dialogue border to the edges in scenes with a blur** (2026-11-25, the player: "in some places
   the dialogue frame does not reach the end"). With the scene blur on (20 fps), the border's repeat tag ran out before the window was drawn, so the border stopped at the 4:3 edges. The VBlank now tags it again, as it does for the HUD. In 3/1 with the blur forced on, the margins went from bare to bordered. `tests/test_widescreen.py` 11/11.
 - **Clovis (Old)'s charged attack hits twice** (2026-11-25, the player: "why
