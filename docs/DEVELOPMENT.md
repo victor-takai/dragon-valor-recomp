@@ -1951,8 +1951,18 @@ Shalya's body (2/4 file 80) meets only 3 of the scan's 5 joints, so the scan
 skips her, but her part 1 is a thin 662-unit thing in her hand; a wider
 survey (every object, any part in the hand region) found it and two more on
 near bodies (a chapter-4 enemy's, 4/12 files 108 and 174; 6/1 file 176
-object 1's), not offered yet, and some 80 more on other skeletons (enemies
-and bosses), whose hand is elsewhere. `kWeapons` has a `part` (2 for the others), `weapon_take_obj` takes
+object 1's), and some 80 more on other skeletons (enemies and bosses),
+whose hand is elsewhere (not offered: they would need moving to the hero's
+grip). The three on near bodies are choices too, named by the player:
+`falchion` "Shalya's falchion" (2/4 file 80, object 0, part 1; texture file
+79; a broad curved dark-green blade; also 2/9, 2/16, 2/27), `redsword` "Red
+broadsword" (4/12 file 108, object 0, part 1; texture file 107; a dark-red
+broadsword with a cross guard, held by a common enemy: 4/12, 6/11 and 34
+places in chapters 7 to 12; no dialogue names it) and `axe` "Thief Boss's
+axe" (6/1 file 176, object 1, part 1; texture file 175; a battle axe with a
+long haft; the only place; the scene's speakers are Gerome, "Thief" and
+"Thief Boss", and object 1, the one with the heroes' 14 parts, is taken for
+the boss: not watched in the scene). `kWeapons` has a `part` (2 for the others), `weapon_take_obj` takes
 that part, and the cache keys a part-1 weapon with bit 27 and its part in
 bits 24..26 (`weapon_<a>_<s>_f<file>_o<obj>_p<part>.bin`; the others' keys
 and files unchanged). Lodonya's texture showed a second gap: file 75 uploads
@@ -1973,6 +1983,13 @@ new: the 29 saved weapon references and the nine stage heroes' weapons
   --menu-weapon lodonya` 10/10 (menu row 15 of 16); `test_menu.py` 9/9. The
   decomp tool builds both into the nine heroes, the two looks and the nine
   bodies (20 of 20 each).
+- **Checked** (the three on near bodies): Arlen with the falchion (`--weapon
+  2 4 80 0 1`; 4 islands, 4 CLUTs), the red broadsword (`4 12 108 0 1`; 3
+  and 3) and the axe (`6 1 176 1 1`; 4 and 4) 26/26 each; `default
+  --menu-weapon axe` (row 19 of 19) 10/10. Each builds into the nine heroes,
+  the two looks and the nine bodies (decomp, 20 of 20). Pictures of each in
+  Arlen's hand (present_shot during the test's play) were how the player
+  named them.
 
 **Old Clovis and the cache's place (2026-11-23, the player's play test).**
 The player asked to play Old Clovis, whom Kodel fights in chapter 3, whose

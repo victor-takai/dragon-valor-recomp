@@ -187,17 +187,20 @@ static int game_hero(int h)
  * its texture in file 75. Its 54 prims of his sheet chain into one island
  * of 64 x 192 texels, taller than any hero page's free room, so it goes in
  * box by box (weapon_boxes, below): it fits every hero, look and body.
- * The last two (2026-11-30, the player: "Lodonya's sword"): the bodies
- * with their sword in part 1 and their chest in part 2 (Lodonya, the
- * skeleton, Shalya, the Dragon Valor) were missed by the first scan, which
- * looked at part 2 only; decomp `heroswap.py weapons` now looks at part 1
- * too and found Lodonya's rapier (2/25 file 76's object 0, his enemy
- * group; texture in file 75, page (640, 256): a long thin blade with a
- * black cross guard) and the skeletons' bone (1/5 file 132, chapter 1's;
- * texture in file 131); names by the player. The Dragon Valor's is Azos's
- * look. (Shalya's part 1, a thin thing in her hand, was missed: her body
- * meets only 3 of the scan's 5 joints; not offered yet.) */
-#define WEAPON_COUNT 15
+ * The last five (2026-11-30, the player: "Lodonya's sword"; names by the
+ * player) are held in part 1: the bodies with their sword there and their
+ * chest in part 2 were missed by the first scan, which looked at part 2
+ * only; decomp `heroswap.py weapons` now looks at part 1 too and found
+ * Lodonya's rapier (2/25 file 76's object 0, his enemy group; texture in
+ * file 75, page (640, 256): a long thin blade with a black cross guard) and
+ * the skeletons' bone (1/5 file 132, chapter 1's; texture in file 131); the
+ * Dragon Valor's is Azos's look. A wider survey (every object, any part in
+ * the hand region) found three more on bodies the scan's joint test skips
+ * (3 of its 5 joints): Shalya's falchion (2/4 file 80, her scene), a red
+ * broadsword of a common enemy (4/12 file 108; also 6/11 and chapters 7 to
+ * 12) and an axe in 6/1's opening scene (file 176 object 1; its speakers
+ * are Gerome, a Thief and the Thief Boss, the axe taken for the boss's). */
+#define WEAPON_COUNT 18
 #define WEAPON_CUTLASS 11
 #define DV_WEAPON_NODE  2u
 static const struct { const char* id; const char* name; int area, stage, file, obj, part; } kWeapons[WEAPON_COUNT] = {
@@ -216,6 +219,9 @@ static const struct { const char* id; const char* name; int area, stage, file, o
     {"longsword",  "Clovis (Old)'s long sword", 3, 17, 76, 0, 2},
     {"lodonya",    "Lodonya's rapier",        2, 25, 76, 0, 1},
     {"skeleton",   "Skeleton's bone",         1, 5, 132, 0, 1},
+    {"falchion",   "Shalya's falchion",       2, 4, 80, 0, 1},
+    {"redsword",   "Red broadsword",          4, 12, 108, 0, 1},
+    {"axe",        "Thief Boss's axe",        6, 1, 176, 1, 1},
 };
 /* The cache key of a weapon model (the part-2 ones' as before; a part-1
  * weapon sets bit 27 and its part in bits 24..26: room files stay below

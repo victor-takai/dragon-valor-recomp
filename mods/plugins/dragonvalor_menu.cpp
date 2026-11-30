@@ -105,10 +105,12 @@ const char* const kWeaponChoices[] = {"The hero's own", "Azos", "Soul", "Kadum",
                                       "Mihael's dark sword", "Anna's red weapon", "Anita's purple sword",
                                       "Anita's turquoise sword", "Raimun's sword", "Jeanne's crystal sword",
                                       "Kodel's cutlass", "Clovis (Old)'s long sword", "Lodonya's rapier",
-                                      "Skeleton's bone"};
+                                      "Skeleton's bone", "Shalya's falchion",
+                                      "Red broadsword", "Thief Boss's axe"};
 const char* const kWeaponValues[] = {"hero", "azos", "soul", "kadum", "igunis", "felippe", "dark", "red", "purple",
-                                     "turquoise", "raimun", "jeanne", "cutlass", "longsword", "lodonya", "skeleton"};
-#define DV_WEAPON_CHOICES 16
+                                     "turquoise", "raimun", "jeanne", "cutlass", "longsword", "lodonya", "skeleton",
+                                     "falchion", "redsword", "axe"};
+#define DV_WEAPON_CHOICES 19
 #define DV_KEY_MOVES       "dv.heroswap.moves"
 /* dragonvalor.heroswap's `moves` option: whose kit (moves, voice) the
  * characters from the Dragon Valor on wear; index 0 = the prologue Clovis's,
