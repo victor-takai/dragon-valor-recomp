@@ -109,7 +109,7 @@ the native 60 Hz version.
   plugin code in the exe (the Moves label "Clovis (Young)", Fast boot's
   `psx_mod_hold_acceleration`), no `texture-packs/` folder.
   **v0.6.0 was published on 2026-11-25** (pre-release, four zips about
-  10 KB larger than 0.5.0's), with PR #16 (the grown Clovis's own boss
+  10 KB larger than 0.5.0's), with PR #16 (Old Clovis's own boss
   moves with Moves > Clovis (Old): his slash as the charged attack, his
   ball of fire on L2 with his charge and its sound; the name Clovis (Old)
   in Play as; the skeleton named, without a portrait; 16 KB of measured
@@ -123,7 +123,7 @@ the native 60 Hz version.
   code in the exe (the name "Clovis (Old)", the lite kit's log line), the
   release notes the same bytes, no `texture-packs/` folder.
   **v0.7.0 was published on 2026-11-26** (pre-release, four zips within
-  2 KB of 0.6.0's), with PR #19 (Hero > Weapon: the grown Clovis's long
+  2 KB of 0.6.0's), with PR #19 (Hero > Weapon: Old Clovis's long
   sword; both cuts of his charged slash hit; Warp > Go now with no GAME
   OVER when the Cheats package is on; the widescreen dialogue border to
   the edges with the scene blur on). PR #20 wrote its notes and VERSION
@@ -306,18 +306,18 @@ the native 60 Hz version.
   were offered: Raimun's sword (chapter 1's boss, 1/20), Jeanne's crystal
   sword, Mihael's broadsword (Anna's chapter, disc 2; out again: in play it
   looks like Azos, the player) and Kodel's cutlass (3/1's opening scene);
-  the grown Clovis's long sword (3/17), left out then (it seemed to draw from his whole sheet), is a choice since
+  Old Clovis's long sword (3/17), left out then (it seemed to draw from his whole sheet), is a choice since
   2026-11-25 (below). Raimun's needs more CLUTs than a hero has
   free: the hero's CLUT block grows up into the page's unused rows. Each
   matches the decomp tool byte for byte (`test_heroswap.py arlen --weapon
   raimun / jeanne / cutlass / broadsword`, Dragon Valor with Raimun's).
   **Trails and voices** (2026-11-24, the player's request): each body
-  swings with its own sword-trail colours, and Raimun, the grown Clovis and
+  swings with its own sword-trail colours, and Raimun, Old Clovis and
   Lodonya shout with their own voices (attack, hurt, jump and death cries,
   their roles read from the scripts after the player's first listen); both
   match the decomp tool byte for byte. At the player's word they cry only
   on the standing combo's third hit and the charged attack (the other
-  attacks are silent), the grown Clovis also on his strong attack and his
+  attacks are silent), Old Clovis also on his strong attack and his
   jumps back, and the jump, hurt and death cries stay.
   **Other looks** (2026-11-24, the player's request): Mihael's green look
   of area 10 and Gerome's look of area 12 are Play as choices of their own,
@@ -328,11 +328,11 @@ the native 60 Hz version.
   hero's moves and voice (Hero > Moves; Anna's or Anita's for Shalya,
   Fannah and Jeanne; the row is locked while a hero is picked), and the
   Status screen names the body played instead of Clovis. Each matches the
-  decomp tool byte for byte. The grown Clovis's strong attack takes his own
+  decomp tool byte for byte. Old Clovis's strong attack takes his own
   strong-attack cry, his own sound on the jump back and, after his special
   (the strong attack: the same animations), his tired end with his breath;
   the skeleton, which has no voice, is silent, shows no portrait and is
-  named Skeleton (2026-11-25, the player's word). The grown Clovis is
+  named Skeleton (2026-11-25, the player's word). Old Clovis is
   "Clovis (Old)" in Play as, as in Moves. With Moves > Clovis (Old)
   (2026-11-24, the player's request; shown when he is picked) he has his
   own moves: his charged attack is the double slash he fights Kodel with as
@@ -357,7 +357,7 @@ the native 60 Hz version.
   shield: the chapter-1 Clovis's moves held a raised empty hand), the hero
   page baked from each body's texture file; each matches the decomp tool
   byte for byte (`test_heroswap.py NAME --ref`).
-  **Old Clovis** (2026-11-23, the player's request): the grown Clovis of
+  **Old Clovis** (2026-11-23, the player's request): Old Clovis of
   chapter 3 (3/17) is the 11th choice, his body and long sword on Clovis's
   kit (`test_heroswap.py oldclovis --ref` 20/20). The plugin's cache now
   lives beside the executable: started from a link, the game ran in another

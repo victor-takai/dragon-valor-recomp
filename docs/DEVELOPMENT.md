@@ -1904,7 +1904,7 @@ files unchanged). Raimun's sword needs six CLUTs, more than a hero's block
 has free (four to eight): `arm_kit` then grows the block up by the rows it
 needs (`pg_more_cluts`), into the page's rows between the hero's image and
 its block, which nothing uploads to; the body's CLUTs keep their places.
-The grown Clovis's long sword (`longsword`, 3/17 file 76 object 0, his
+Old Clovis's long sword (`longsword`, 3/17 file 76 object 0, his
 enemy group; texture in file 75) is the fifth (2026-11-25, the player:
 "Clovis (Old)'s weapon on the other characters"). It was left out because
 its prims seemed to draw from his whole sheet; measured, its 62 prims use
@@ -1935,7 +1935,7 @@ built before and after: identical). Its geometry is his, 198 vertices.
   pair).
 
 **Old Clovis and the cache's place (2026-11-23, the player's play test).**
-The player asked to play the grown Clovis Kodel fights in chapter 3, whose
+The player asked to play Old Clovis, whom Kodel fights in chapter 3, whose
 long sword fits no other hero's page: an 11th `hero` choice, `oldclovis`
 ("Old Clovis (chapter 3)"), a second body (`kBodies`: 3/17 room 1's enemy
 group, file 76, object 0, the heroes' part order; texture file 75; portrait
@@ -1996,7 +1996,7 @@ back, not a weapon: with the hero's own weapon she holds Kodel's cutlass
   body's page from its top row to its prims' last texel row, at (384, 0);
   the CLUTs its prims use, in ascending order, four to a row, in the page's
   last rows (29 to 55 CLUTs, 8 to 14 rows); every prim's CLUT id remapped.
-  The Dragon Valor and the grown Clovis go the same way, so their pages
+  The Dragon Valor and Old Clovis go the same way, so their pages
   changed too. The bodies' cached kits are version 2 (`DV_KIT_VER`), the
   heroes' stay 1: a disc-2 hero's kit, built only while disc 2 runs, is
   kept; the bodies' old kits are rebuilt on the next start.
@@ -2029,7 +2029,7 @@ them. The bodies' kits are no longer built from 0/1's files at the scan:
   body's parts in the hero nodes' entries, its page and portrait (the same
   bytes as `kit_build` over the dressed files, as the decomp tool makes
   them); since 2026-11-24 also the body's own weld lists (`kit_add_welds`;
-  the player's screenshot showed a gap at the grown Clovis's waist: without
+  the player's screenshot showed a gap at Old Clovis's waist: without
   the hero's lists a body had none and its seams opened as a part turned).
   A list names its parts by their place in its op and an offset in their
   prims (decomp `PackListRelocate`), and a body's parts keep their prims'
@@ -2037,7 +2037,7 @@ them. The bodies' kits are no longer built from 0/1's files at the scan:
   its object's (each part as the hero node that takes it), cached in
   `body_<value>.bin` (version 5), and the kit gets them as ops 31 right
   after op 3, their entries at the end (hero tail), as the decomp's
-  `body_welds` / `dress`. Six bodies have lists (the grown Clovis three,
+  `body_welds` / `dress`. Six bodies have lists (Old Clovis three,
   Lodonya and Shalya one, Fannah, Jeanne and Phillip (Kadum) two); the
   Dragon Valor, the skeleton and Raimun have none in their packs. The
   program is walked again after them (a first build left the voice's op 52
@@ -2061,7 +2061,7 @@ and kept its moves' hero's; since 2026-11-25 (the player: "rename it
 Skeleton", and "remove the portrait") it is "Skeleton" (the font's glyphs,
 decomp docs/FORMATS.md: row | column << 5 | advance << 10) and its portrait
 is the kit's blanked (`BODY_POR_BLANK`, `tim_blank`: every colour and texel
-0, nothing drawn; heroswap.py `blank_tim`). The Play as row names the grown
+0, nothing drawn; heroswap.py `blank_tim`). The Play as row names Old
 Clovis "Clovis (Old)", as the Moves row. The dialogues' renames now take every name
 from `kNameGlyphs` (the nine heroes' rows checked against ACTION.BIN), since
 the table in RAM can hold a body's.
@@ -2081,7 +2081,7 @@ has its own colour effect on the sword", "and the voices").**
   has its own pair (decomp `docs/targets/hero-swap.md`, *Sword trails*), so a
   body swung with its kit's. `retrail` gives the calls with the script's
   most common pair (the swing; special moves keep theirs) the body's
-  `kBodies[].trail`: Raimun gold -> white, the grown Clovis blue -> green,
+  `kBodies[].trail`: Raimun gold -> white, Old Clovis blue -> green,
   the skeleton white (their own scripts' colours), Phillip (Kadum) Kadum's
   red -> white (Mihael's), the Dragon Valor flame orange, Lodonya crimson ->
   violet, Shalya cyan, Fannah violet -> gold, Jeanne crystal pink; fades a
@@ -2094,7 +2094,7 @@ has its own colour effect on the sword", "and the voices").**
   (SE 16..20, SPU voice 20). `kBodies[].voice` names the body's SE for each
   role, read the same way from its own script (its hit reaction plays one SE
   above 0 hp, another at 0; its attack cry comes with the weapon's swing;
-  enemies do not jump, so a second, short attack cry): Raimun and the grown
+  enemies do not jump, so a second, short attack cry): Raimun and Old
   Clovis attack 16, hurt 18, jump 17, death 19; Lodonya attack 17, hurt 18,
   jump 17, death 19. The first picks read the roles from field names near
   the calls (the object's +0x8, named `deathTimer`, is set by attacks too):
@@ -2105,7 +2105,7 @@ has its own colour effect on the sword", "and the voices").**
   attack at its own pitch (-2..+2 semitones), were tried, and the player
   preferred the one cry (and then fewer cries, below). A fifth role,
   `strong`, is SE 37: every hero's strong attack (power 8 under the screen
-  blur, in all nine kits). The grown Clovis's script has a cry for his own
+  blur, in all nine kits). Old Clovis's script has a cry for his own
   strong attack (17, power 8, the blur), so his 37 plays it; the others' 37
   first took their attack cry, now none. His SE 20, a long, quiet breath, is his tiredness after
   his special: the special sets a counter, and until it runs out he stands
@@ -2241,7 +2241,7 @@ has its own colour effect on the sword", "and the voices").**
   `kit_page_use` counts the shot's texels, so a weapon armed after it leaves
   them; its 64 x 64 sprite grows the page's image to the 232 rows it
   reaches, `pg_trim`, so Raimun's sword's six CLUTs still fit). The shot's
-  sound (the player: "the sound of the fireball as the grown Clovis lets it
+  sound (the player: "the sound of the fireball as Old Clovis lets it
   go"; the hero's magic charge, SE 12, tried first, was not it): his SE 1
   on the hero's SE 46 (revoice role 9, voice 22; the cry is on 23). It adds
   9 KB to file 0 and sound slot 1: 1/9 and 8/1 fit with it thanks to
@@ -2261,12 +2261,12 @@ has its own colour effect on the sword", "and the voices").**
   and death are silent (`DV_VOICE_MUTE`: the tones point to one silent VAG)
   and its hurt first stayed the kit's; the player heard Clovis there, so it
   is silent too (the attacker's own hit SE still sounds, from the enemy's
-  bank). The jump back: the grown Clovis jumps back with the heroes' motion
+  bank). The jump back: Old Clovis jumps back with the heroes' motion
   (anims 127 / 128) and his SE 5 (the player missed "his jump sound"), so
   38 takes it (`kRole` 6; first only on the Clovis kits, where 38 played
   nothing else). *Fewer cries* (2026-11-24, the player: "the triple combo:
   keep the voice at its end, the other attacks none; keep the jump, the
-  hurt, the death", then "the charged attack too" and, for the grown Clovis,
+  hurt, the death", then "the charged attack too" and, for Old Clovis,
   "his special and his tiredness too"): all ten kits have the same moves in
   the same animations (the standing combo 46, 48, 50, where only 50 cries;
   the charged attack 76; the strong attack 78; the jumps back 127 / 128),
@@ -2296,10 +2296,10 @@ has its own colour effect on the sword", "and the voices").**
 - **Checked** on build-debug with `tests/test_heroswap.py NAME --ref`, which
   now also reads every native-6 instruction of the pack in RAM, the bank
   header in the pack and the bank body in SPU RAM (`spu_ram` at
-  `g_SoundSpuAddr[1]`) against the reference: 24/24 each for Raimun, the grown Clovis and Lodonya (their voices: the bank body in SPU RAM byte for byte the reference's, 95520 / 118640 / 85776 bytes), Jeanne, Phillip (Kadum), Fannah, Shalya with Anna's moves and Kodel (the kits' own banks), every trail colour the reference's; the bank header in the pack is compared but for each ProgAtr's reserved bytes (+8..+15), where libsnd keeps words of its own.
+  `g_SoundSpuAddr[1]`) against the reference: 24/24 each for Raimun, Old Clovis and Lodonya (their voices: the bank body in SPU RAM byte for byte the reference's, 95520 / 118640 / 85776 bytes), Jeanne, Phillip (Kadum), Fannah, Shalya with Anna's moves and Kodel (the kits' own banks), every trail colour the reference's; the bank header in the pack is compared but for each ProgAtr's reserved bytes (+8..+15), where libsnd keeps words of its own.
   Again after the single cry, the strong cry and the silent skeleton
   (references rebuilt with `--prune`, as the plugin's packs are): 24/24
-  each for the grown Clovis, the skeleton, Raimun and Lodonya (SPU bodies
+  each for Old Clovis, the skeleton, Raimun and Lodonya (SPU bodies
   96928 / 66768 / 95520 / 83296 bytes).
 
 **Other looks (2026-11-24, the player: "Mihael has two versions, green and

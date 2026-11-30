@@ -12,8 +12,8 @@ No BIOS is needed. Controls are in `CONTROLS.md`.
 
 ## New in 0.7.0
 
-- Hero > Weapon: the grown Clovis's long sword, for any hero or story character
-- The grown Clovis's charged double slash hits with both cuts
+- Hero > Weapon: Old Clovis's long sword, for any hero or story character
+- Old Clovis's charged double slash hits with both cuts
 - Warp > Go now takes about 2 s with no GAME OVER, and keeps your Val, items and flags (with the Cheats package on)
 - Widescreen: the dialogue border reaches the screen edges in scenes with the blur, like the prologue's flashback and the dragon fight
 
@@ -21,7 +21,7 @@ No BIOS is needed. Controls are in `CONTROLS.md`.
 
 - Native 60 fps at 1080p, with PGXP
 - In-game menu with save states, cheats and settings
-- Play as any of the nine heroes or nine characters of the story, with any hero's moves or the grown Clovis's own
+- Play as any of the nine heroes or nine characters of the story, with any hero's moves or Old Clovis's own
 - Watch a scene cut from the prologue, its Japanese lines in English
 - Unlock the title menu's illustration gallery
 - HD texture packs (DuckStation format)
@@ -36,7 +36,7 @@ No BIOS is needed. Controls are in `CONTROLS.md`.
 - Save states may not load in other releases; keep Memory Card saves for your progress.
 - Widescreen: a few transitions still show at 4:3, like the menus, the world map and the movies.
 - Play as a story character: played in short sessions only, not yet through a boss or a whole chapter.
-- The grown Clovis's ball of fire: with one of two spells at level 3 selected, L2 does nothing until the next stage; in one stage (7/34) it has no sound, for lack of sound memory.
+- Old Clovis's ball of fire: with one of two spells at level 3 selected, L2 does nothing until the next stage; in one stage (7/34) it has no sound, for lack of sound memory.
 - Warp > Go now: tried on a handful of disc-1 stages only.
 
 Bugs and feedback: [`docs/PLAYTESTING.md`](https://github.com/victor-takai/dragon-valor-recomp/blob/master/docs/PLAYTESTING.md) says what to test and which files to attach; report with the [bug form](https://github.com/victor-takai/dragon-valor-recomp/issues/new/choose).

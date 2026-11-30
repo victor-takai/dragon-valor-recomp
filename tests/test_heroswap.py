@@ -27,7 +27,7 @@ OVER and Val / HP kept; the rest of the run continues with HERO2.
 moves and voice; g_Hero.index HERO2's); the reference then dresses HERO2's
 kit stage, e.g. `heroswap.py build 7 1 1 7 --prune --body shalya` for
 Shalya with Anna's moves. `oldclovis` (Clovis (Old)) is the prologue
-Clovis's kit with the grown Clovis's own moves (`build 0 1 ... --body
+Clovis's kit with Old Clovis's own moves (`build 0 1 ... --body
 oldclovis --own-moves`); the menu picks it with him whenever Moves is on
 Clovis (Young), so `oldclovis` without --moves, or with `--moves own`, runs
 as Clovis (Old) too.
@@ -363,7 +363,7 @@ hero = "{hero_name}"
         shown = "each stage's hero" if default else hname(hero_name)
         # The runtime's own first lines (its overlay toolchain's) are written
         # to the same log from another stream and can land on the plugin's
-        # (seen with the grown Clovis's own moves, whose kits take longer to
+        # (seen with Old Clovis's own moves, whose kits take longer to
         # build: "play as C" + the toolchain line's end); then the check waits
         # for the plugin's next "play as" line, at the end of the run.
         active = any(f"play as {shown}" in l for l in lines)
@@ -456,7 +456,7 @@ hero = "{hero_name}"
             check("pack in RAM has the reference head (heroswap.py)", rd(PACK, len(expect_head)) == expect_head)
         if expect_pack:
             # the hero's behaviour script (the entry op 3 names at +8): its
-            # moves, a body's special (the grown Clovis's), byte for byte
+            # moves, a body's special (Old Clovis's), byte for byte
             n_ = int.from_bytes(expect_pack[:4], "little")
             offs_ = struct.unpack_from(f"<{n_ + 1}I", expect_pack, 4)
             se_ = int.from_bytes(expect_pack[offs_[0] + 8:offs_[0] + 12], "little")
