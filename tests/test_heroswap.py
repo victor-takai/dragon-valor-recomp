@@ -102,7 +102,7 @@ BODIES = HEROES[11:]      # characters on the prologue Clovis's kit (g_Hero.inde
 def hname(value):
     """The plugin's name for a hero option value (its log lines, the menu)."""
     return {"dragonvalor": "Dragon Valor", "oldclovis": "Clovis (Old)", "phillipkadum": "Phillip (Kadum)",
-            "mihael10": "Mihael (area 10)", "gerome12": "Gerome (area 12)"}.get(value, value.capitalize())
+            "mihael10": "Mihael (area 10)", "gerome12": "Gerome (Old)"}.get(value, value.capitalize())
 
 
 MOVES = None              # --moves: the hero whose kit the bodies wear (None: the prologue Clovis's)

@@ -1781,8 +1781,10 @@ magic sword Igunis has chosen you as its master", held at stage 2 and
 from stage 9 on); then the other models: `felippe` Felippe's first sword
 (4/3..4/13), and the last campaigns' own weapons, `dark` Mihael's (10/1,
 10/4, 10/6, 10/7), `red` Anna's (11/1, 11/4, 11/6, 11/7), `purple`
-Anita's (12/6, 12/7) and `turquoise` Anita's of 12/1 and 12/4 (the purple
-one's design with a turquoise palette, the player's wish; its texture is
+Anita's (12/6, 12/7) and `turquoise` the one of 12/1 and 12/4, "Gerome
+(Old)'s sword" since 2026-11-30 (first called Anita's: those stages' hero is
+Gerome's area-12 look, below; the purple one's design with a turquoise
+palette, the player's wish; its texture is
 on another page of its file 0, VRAM (576, 256): `arm_kit` takes a
 weapon's texels from the TIM its prims draw from, page-relative, and
 gives the moved prims the hero page's tpage, as the decomp tool's `arm`
@@ -2363,10 +2365,11 @@ has its own colour effect on the sword", "and the voices").**
 red").** Two heroes wear another look in another area, model, moves, voice,
 portrait and weapon of that area's kit: Mihael in area 10 (green and gold,
 the dark sword; area 8's, his kit, is red with the crystal one) and Gerome
-in 12/1..12/6 (a white lock, a brown vest, the turquoise sword; from 12/9
-the hero is Anita, as 9/1's). They are Play as choices `mihael10` ("Mihael
-(area 10)", kit from 10/1) and `gerome12` ("Gerome (area 12)", from 12/4:
-12/1 carries no hero texture), after the nine heroes in the menu and at
+in 12/1 and 12/4 (a white lock, a brown vest, the turquoise sword; 12/2's
+hero is Anita as 9/1's, 12/6 and 12/9 on another Anita). They are Play as choices `mihael10` ("Mihael
+(area 10)", kit from 10/1) and `gerome12` ("Gerome (Old)" since 2026-11-30,
+the player's name; first "Gerome (area 12)"; from 12/4: 12/1 carries no
+hero texture), after the nine heroes in the menu and at
 the end of the plugin's list (`LOOK_FIRST`, `kLookOf`), and play their
 hero's part (`g_Hero.index` 7 / 5; Moves locked). Anna's two areas (7, 11)
 show the same look. Their kits and walkers are cached by value
@@ -2387,6 +2390,41 @@ byte for byte in RAM) there only when the look is the choice.
   with the right index. Not seen: the Moves row locked on screen (the debug
   window has no size to capture), a stage of area 10 or 12 played with a
   look, the red Mihael in area 10.
+
+**Gerome (Old) was invisible outside area 12 (fixed 2026-11-30, the
+player's question "is Gerome (Old) selectable?").** Pictures of him in 1/7
+showed only his shadow and a few purple pixels, with the plugin of master
+as with this one; every check above passed because the decomp's reference
+had the same fault. Of the 226 action stages, 12/1 and 12/4 alone have a
+hero whose prims do not draw from the hero page: all 370 of his textured
+prims draw from page (576, 256) (their per-part counts are 6/1's Gerome's),
+which only those stages load, and 12/4's file 0 puts Anita's sheet in the
+hero page. The kit carried that page (Anita's) and his prims still pointed
+at (576, 256): empty elsewhere, so nothing was drawn. `kit_rehome` (the
+decomp's `heroswap.py rehome`) bakes his page into the hero page as a
+body's is baked (`page_bake`, now shared with `body_bake`: the image from
+that page's top row to his prims' last texel row at (384, 0), 64 x 144;
+his 13 CLUTs in the last rows) and points his prims there; his weld lists
+stay (they are his). It runs after every `kit_build` and does nothing for
+the other heroes. `kit_load` lets a cached kit that still draws off the
+hero page go, and the disc is read again (disc 2, from the launcher's disc
+list; the tests pass `--prime-disc2`). In 12/1 and 12/4 the look with its
+own weapon is the stage's own (`stage_look`: no rebuild), since his baked
+page would replace the stage's hero page (Anita's sheet); the decomp does
+not rehome into a stage whose hero draws from the same page unless a weapon
+changes the hero. Names (the player's, 2026-11-30): Play as "Gerome (Old)",
+as "Clovis (Old)"; his sword "Gerome (Old)'s sword" (`turquoise`, first
+"Anita's turquoise sword").
+- **Checked** on build-debug from test state 10 against the decomp's new
+  references: `gerome12 --prime-disc2 --ref 12-4_to_1-7` 26/26 (the hero page
+  (384, 0, 64, 144) and CLUTs (384, 243, 64, 13) byte for byte), `gerome12
+  --weapon raimun --ref 12-4_w1-20-f84o0_to_1-7` 26/26; pictures of him in
+  play with his sword and with Raimun's, his portrait and name on the Status
+  screen. Unchanged: a body (`raimun --ref 0-1_raimun_to_1-7`) 25/25, the
+  other look (`mihael10 --ref 10-1_to_1-7`) 25/25. Decomp: 57 saved
+  reference builds the same bytes with the old code and the new, the two of
+  12/4 changed; `selftest` 225 of 226 as before (12/1 has no hero texture of
+  its own). Not seen: 12/1 or 12/4 played with him chosen.
 
 History: 1.0.0 (2026-11-16) served per-stage folders written by the decomp
 tool (`heroswap.py build SRC_A SRC_S DST_A DST_S`); 2.0.0 does the rebuild

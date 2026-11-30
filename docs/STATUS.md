@@ -292,7 +292,7 @@ the native 60 Hz version.
   stages, the magic swords named as the game's dialogues name them: Azos,
   Soul, Kadum, Igunis (the three last campaigns' sword), then Felippe's
   first and Mihael's, Anna's and Anita's own weapons of those campaigns,
-  Anita's in its purple and its turquoise colours):
+  Anita's in its purple colours and Gerome (Old)'s turquoise one, first taken for Anita's):
   the model and its texture, moved into the hero's
   texture page (the C port matches the decomp tool byte for byte;
   `tests/test_heroswap.py --weapon / --menu-weapon`). Before it
@@ -322,7 +322,7 @@ the native 60 Hz version.
   attacks are silent), Old Clovis also on his strong attack and his
   jumps back, and the jump, hurt and death cries stay.
   **Other looks** (2026-11-24, the player's request): Mihael's green look
-  of area 10 and Gerome's look of area 12 are Play as choices of their own,
+  of area 10 and Gerome's look of area 12 ("Gerome (Old)" since 2026-11-30) are Play as choices of their own,
   each with that area's kit (moves, weapon, portrait); a red Mihael picked
   in area 10 is now swapped in too (by the code; area 10 not played yet).
   Each matches the decomp tool byte for byte.
@@ -429,6 +429,15 @@ the native 60 Hz version.
   references: Arlen with each of the five 26/26, Raimun with Lodonya's 26/26, Arlen with Raimun's and with Clovis (Old)'s still
   26/26, `default --menu-weapon lodonya` and `--menu-weapon axe` (the last of 19 rows) 10/10, `test_menu.py` 9/9. All five
   fit every hero, look and body (decomp, 20 of 20 each).
+- **Gerome (Old) visible outside area 12; names** (2026-11-30, the player: "is Gerome (Old) selectable?"). He was,
+  as "Gerome (area 12)", but drawn invisible everywhere else (only his shadow; the same on master): his prims draw
+  from page (576, 256), which only 12/1 and 12/4 load, and the kit carried 12/4's hero page, Anita's sheet. The tests
+  passed because the decomp's reference had the same fault. `kit_rehome` (decomp `rehome`) bakes his page into the
+  hero page and points his prims there; a stale cached kit is read again from disc 2. In 12/1 and 12/4 he is the
+  stage's own (no rebuild). Renamed at the player's word: Play as "Gerome (Old)", his sword "Gerome (Old)'s sword"
+  (was "Anita's turquoise sword": 12/1's hero is him). `gerome12` against the new reference 26/26, with Raimun's
+  sword 26/26, seen in play and on the Status screen; a body and Mihael's look unchanged (25/25); decomp: 57 saved
+  builds unchanged, `selftest` 225/226 as before (`DEVELOPMENT.md`).
 - **Widescreen: the dialogue border to the edges in scenes with a blur** (2026-11-25, the player: "in some places
   the dialogue frame does not reach the end"). With the scene blur on (20 fps), the border's repeat tag ran out before the window was drawn, so the border stopped at the 4:3 edges. The VBlank now tags it again, as it does for the HUD. In 3/1 with the blur forced on, the margins went from bare to bordered. `tests/test_widescreen.py` 11/11.
 - **Clovis (Old)'s charged attack hits twice** (2026-11-25, the player: "why

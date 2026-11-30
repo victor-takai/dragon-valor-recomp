@@ -115,11 +115,12 @@ static const char* const kHeroValues[HERO_COUNT] = {
 static const char* const kHeroNames[HERO_COUNT] = {
     "Clovis", "Arlen", "Kodel", "Felippe", "Phillip", "Gerome", "Anna", "Mihael", "Anita",
     "Dragon Valor", "Clovis (Old)", "Skeleton", "Raimun", "Lodonya", "Shalya", "Fannah", "Jeanne", "Phillip (Kadum)",
-    "Mihael (area 10)", "Gerome (area 12)"};
+    "Mihael (area 10)", "Gerome (Old)"};
 /* Where each kit comes from: the first stage of the hero's first area; the
  * bodies' is the prologue's Clovis (0/1), dressed (see *bodies from story
- * scenes*); the looks' (below) their area's: 12/1 carries no hero texture
- * (12/4's and 12/6's file 0 do). */
+ * scenes*); the looks' (below) their area's: Gerome (Old)'s 12/4, whose
+ * hero draws from page (576, 256) (its file 0's hero page is Anita's sheet;
+ * kit_rehome bakes his into it). */
 static const int kKitSource[HERO_COUNT][2] = {
     {1, 1}, {2, 1}, {3, 1}, {4, 1}, {5, 1}, {6, 1}, {7, 1}, {8, 1}, {9, 1},
     {0, 1}, {0, 1}, {0, 1}, {0, 1}, {0, 1}, {0, 1}, {0, 1}, {0, 1}, {0, 1},
@@ -140,8 +141,9 @@ static const uint8_t kHeroByArea[13] = {0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5}; 
  * red"): two heroes wear another look in another area, each with its own
  * kit (model, moves, voice, portrait, weapon): Mihael in area 10 (green and
  * gold, the dark sword; area 8's, his kit, is red with the crystal one) and
- * Gerome in 12/1..12/6 (a white lock, a brown vest, the turquoise sword;
- * the rest of area 12 is Anita's). They play their hero's part
+ * Gerome in 12/1 and 12/4, Gerome (Old) in the menu (2026-11-30, the
+ * player's name; a white lock, a brown vest, his own sword; drawn from page
+ * (576, 256): kit_rehome; the rest of area 12 is Anita's). They play their hero's part
  * (g_Hero.index 7 / 5). The whole of area 10 is Mihael's green look, so
  * there the red Mihael is the swap and the green one the stage's own; area
  * 12 mixes Gerome's look and Anita, so the game's own hero there stays
@@ -170,10 +172,11 @@ static int game_hero(int h)
  * same model with another palette). Igunis: the three last campaigns
  * (areas 10, 11, 12: Mihael, Anna, Anita) start with the hero's own weapon
  * (dark, red, purple) and give Igunis (10/7, 12/7 "The magic sword Igunis
- * has chosen you as its master"; held at stage 2 and from 9 on). Anita's
- * 12/1 and 12/4 weapon is the purple one's design with a turquoise
- * palette, drawn from another page of its file 0 ((576, 256)): arm_kit
- * moves its texels into the hero page like the others'. */
+ * has chosen you as its master"; held at stage 2 and from 9 on). The 12/1
+ * and 12/4 weapon is Gerome (Old)'s (first taken for Anita's: 12/1's hero is
+ * his look, 2026-11-30), the purple one's design with a turquoise palette,
+ * drawn from another page of its file 0 ((576, 256)): arm_kit moves its
+ * texels into the hero page like the others'. */
 /* The last four (2026-11-23, the player's request: "Raimun's sword"; decomp
  * `heroswap.py weapons`, docs/targets/hero-swap.md, Weapons of other
  * characters) are held by characters with the heroes' body: part 2 of the
@@ -212,7 +215,7 @@ static const struct { const char* id; const char* name; int area, stage, file, o
     {"dark",       "Mihael's dark sword",     10, 1, 0, 0, 2},
     {"red",        "Anna's red weapon",       11, 1, 0, 0, 2},
     {"purple",     "Anita's purple sword",    12, 6, 0, 0, 2},
-    {"turquoise",  "Anita's turquoise sword", 12, 1, 0, 0, 2},
+    {"turquoise",  "Gerome (Old)'s sword",    12, 1, 0, 0, 2},
     {"raimun",     "Raimun's sword",          1, 20, 84, 0, 2},
     {"jeanne",     "Jeanne's crystal sword",  4, 1, 80, 2, 2},
     {"cutlass",    "Kodel's cutlass",         3, 1, 80, 0, 2},
@@ -245,6 +248,18 @@ static int area_look(int area)
     for (v = LOOK_FIRST; v < HERO_COUNT; v++)
         if (kLookArea[v - LOOK_FIRST] == area) return v;
     return dv_area_hero(area);
+}
+
+/* The look a stage's own hero object wears where its area mixes two: 12/1
+ * and 12/4's hero is Gerome's area-12 look (every prim on page (576, 256),
+ * which only those stages load), the rest of area 12 is Anita. There that
+ * look with its own weapon is the stage's own: nothing to rebuild (its kit,
+ * baked into the hero page by kit_rehome, would trade the stage's hero
+ * page, Anita's sheet, for its own; heroswap.py does not rehome into a
+ * stage whose hero draws from the same page). -1 elsewhere. */
+static int stage_look(int area, int stage)
+{
+    return area == 12 && (stage == 1 || stage == 4) ? LOOK_FIRST + 1 : -1;
 }
 
 static const uint16_t kHeroPage[4] = {384, 0, 64, 256};
@@ -1242,6 +1257,8 @@ static int body_take(int b, const uint8_t* fo, uint32_t lo, const uint8_t* ft, u
                      uint32_t lp, const uint8_t* f0, uint32_t l0);
 static int shot_take(Body* body, int b, const Ct* c, const Prog* p, const uint8_t* ft, uint32_t lt);
 static int body_bake(Body* body);
+static int kit_rehome(Kit* k, const uint8_t* f0, uint32_t l0);
+static int kit_off_page(const Kit* k);
 static void body_kits_refresh(void);
 
 /* Table and kits of disc 0 (areas 0..6) or 1 (7..12). */
@@ -1324,7 +1341,7 @@ static int disc_scan(int disc)
                         }
                         continue;
                     }
-                    if (!kit_build(&s_kits[h], f0, l0, f1, l1)) {
+                    if (!kit_build(&s_kits[h], f0, l0, f1, l1) || !kit_rehome(&s_kits[h], f0, l0)) {
                         kit_free(&s_kits[h]);
                         fprintf(stderr, "%s: no kit for %s from %d/%d\n", DV_HS_PLUGIN, kHeroNames[h], area, stage);
                     }
@@ -1494,7 +1511,15 @@ static int kit_load(int h)
 {
     char name[48];
     kit_name(h, name, sizeof name);
-    return kit_load_as(&s_kits[h], name, (uint32_t)h);
+    if (!kit_load_as(&s_kits[h], name, (uint32_t)h)) return 0;
+    if (kit_off_page(&s_kits[h])) {
+        /* a cache from before kit_rehome (Gerome's area-12 look drawn from
+         * page (576, 256)): read from its disc again */
+        fprintf(stderr, "%s: %s's cached kit draws from another page: read again\n", DV_HS_PLUGIN, kHeroNames[h]);
+        kit_free(&s_kits[h]);
+        return 0;
+    }
+    return 1;
 }
 
 /* A body object in the body cache (bobj_take's fields, in order). */
@@ -1956,7 +1981,8 @@ static void dv_hs_buffers_entry(struct CPUState* cpu, uint32_t address)
     if (eh >= 0 && ew < 0 && is_body(eh)) ew = kBodies[eh - BODY_FIRST].weapon;   /* Fannah's cutlass */
     if (eh >= 0 && ew >= 0 && !s_wkits[ew].ready) ew = -1;
     if (eh >= 0 && ew >= 0 && weapon_is_own(eh, ew)) ew = -1;
-    if (eh < 0 || !(r = stage_find(area, stage)) || (eh == area_look(area) && ew < 0)) {
+    if (eh < 0 || !(r = stage_find(area, stage)) ||
+        ((eh == area_look(area) || eh == stage_look(area, stage)) && ew < 0)) {
         /* nothing to rebuild (the stage's own hero with its own weapon, or
          * not an action stage: world map, scenes, the save screen); a chosen
          * hero's name stays in g_Hero.index, so the menus and the save say
@@ -3880,25 +3906,29 @@ static int revoice(Buf* out, const uint8_t* code, uint32_t len, const uint8_t* b
     return 1;
 }
 
-/* The body's hero page, baked from its texture file, and its prims pointed
- * there; the texture file is let go. */
-static int body_bake(Body* body)
+/* A hero page baked from the VRAM in s_vram (the caller loads it) for the
+ * prim tables tabs[0..ntab) (one table once: they are rewritten in place),
+ * all drawing from one page, and those tables pointed there (heroswap.py
+ * bake_page + retarget): the image, that page from its top row to the
+ * prims' last texel row, at (384, 0); the CLUTs they use, ascending, four to
+ * a row, in the page's last rows; every textured prim's tpage and CLUT id,
+ * and every untextured prim's DR_TPAGE on that page, the hero page's. The
+ * TIM goes to *page. */
+static int page_bake(uint8_t* const* tabs, const uint32_t* lens, int ntab, Buf* page)
 {
     static const uint32_t usize[4] = {0x1C, 0x20, 0x24, 0x2C};   /* records 4..7 */
-    static Ct ctx;
     static TexPrim tp[DV_MAX_TPRIMS];
     uint16_t cluts[256];
-    uint32_t i, kk, r, h = 0, rows, cy, px, py;
-    int j, n, ncl = 0, btp = -1;
+    uint32_t kk, r, h = 0, rows, cy, px, py;
+    int i, j, n, ncl = 0, btp = -1;
 
-    if (!body->ready) return 0;
-    /* the page: the body's one tpage, its last texel row, its CLUTs ascending */
-    for (i = 0; i < 14; i++) {
-        if ((n = tex_prims(body->prims[i].p, body->prims[i].n, tp, DV_MAX_TPRIMS)) < 0) return 0;
+    /* the page: the tables' one tpage, its last texel row, its CLUTs ascending */
+    for (i = 0; i < ntab; i++) {
+        if ((n = tex_prims(tabs[i], lens[i], tp, DV_MAX_TPRIMS)) < 0) return 0;
         for (j = 0; j < n; j++) {
             PBox b;
             int q, w;
-            prim_box(body->prims[i].p, &tp[j], &b);
+            prim_box(tabs[i], &tp[j], &b);
             if (btp >= 0 && b.tpage != btp) return 0;
             btp = b.tpage;
             if ((uint32_t)b.v1 + 1 > h) h = (uint32_t)b.v1 + 1;
@@ -3916,16 +3946,7 @@ static int body_bake(Body* body)
     if (h > cy) return 0;
     px = (uint32_t)(btp & 15) * 64;
     py = (uint32_t)((btp >> 4) & 1) * 256;
-    memset(s_vram, 0, sizeof s_vram);
-    if (!ct_parse(&ctx, body->tex.p, body->tex.n)) return 0;
-    for (i = 0; i < ctx.n; i++) vram_load(CT_E(&ctx, i), CT_L(&ctx, i));
-    body->bank.n = 0;                                  /* its sound bank: the VAB_CODE with a body */
-    for (i = 0; i < ctx.n && !body->bank.n; i++) {
-        static VabInfo vi;
-        if (vab_info(CT_E(&ctx, i), CT_L(&ctx, i), &vi) && vi.has_body && !buf_put(&body->bank, CT_E(&ctx, i), CT_L(&ctx, i)))
-            return 0;
-    }
-    body->page.n = 0;
+    page->n = 0;
     {
         uint8_t hd[0x1C];
         static const uint8_t zero[128] = {0};
@@ -3935,24 +3956,24 @@ static int body_bake(Body* body)
         put32(hd + 16, 12 + 128 * rows);
         put32(hd + 20, 384u | cy << 16);
         put32(hd + 24, 64u | rows << 16);
-        if (!buf_put(&body->page, hd, 0x1C)) return 0;
+        if (!buf_put(page, hd, 0x1C)) return 0;
         for (j = 0; j < (int)(4 * rows); j++) {
             if (j < ncl) {
-                if (!buf_put(&body->page, s_vram + 2u * ((uint32_t)(cluts[j] >> 6) * 1024u + (uint32_t)(cluts[j] & 0x3F) * 16u), 32)) return 0;
-            } else if (!buf_put(&body->page, zero, 32)) {
+                if (!buf_put(page, s_vram + 2u * ((uint32_t)(cluts[j] >> 6) * 1024u + (uint32_t)(cluts[j] & 0x3F) * 16u), 32)) return 0;
+            } else if (!buf_put(page, zero, 32)) {
                 return 0;
             }
         }
         put32(hd, 12 + 128 * h);
         put32(hd + 4, 384u);
         put32(hd + 8, 64u | h << 16);
-        if (!buf_put(&body->page, hd, 12)) return 0;
+        if (!buf_put(page, hd, 12)) return 0;
         for (r = 0; r < h; r++)
-            if (!buf_put(&body->page, s_vram + 2u * ((py + r) * 1024u + px), 128)) return 0;
+            if (!buf_put(page, s_vram + 2u * ((py + r) * 1024u + px), 128)) return 0;
     }
-    for (i = 0; i < 14; i++) {
-        uint8_t* tab = body->prims[i].p;
-        if ((n = tex_prims(tab, body->prims[i].n, tp, DV_MAX_TPRIMS)) < 0) return 0;
+    for (i = 0; i < ntab; i++) {
+        uint8_t* tab = tabs[i];
+        if ((n = tex_prims(tab, lens[i], tp, DV_MAX_TPRIMS)) < 0) return 0;
         for (j = 0; j < n; j++) {
             uint32_t buf;
             for (buf = 0; buf < 2; buf++) {
@@ -3974,12 +3995,100 @@ static int body_bake(Body* body)
             for (kk = 0; kk < cnt; kk++)
                 for (buf = 0; buf < 2; buf++) {
                     uint32_t o = poff + 2 * sz * kk + buf * sz + 4, w;
-                    if (o + 4 > body->prims[i].n || ((w = le32(tab + o)) >> 24) != 0xE1) return 0;
+                    if (o + 4 > lens[i] || ((w = le32(tab + o)) >> 24) != 0xE1) return 0;
                     if ((int)(w & 0x1F) == btp) put32(tab + o, (w & ~0x1Fu) | DV_HERO_TPAGE);
                 }
         }
     }
+    return 1;
+}
+
+/* The body's hero page, baked from its texture file, and its prims pointed
+ * there (page_bake); its sound bank (the VAB_CODE with a body) kept; the
+ * texture file is let go. */
+static int body_bake(Body* body)
+{
+    static Ct ctx;
+    uint8_t* tabs[14];
+    uint32_t lens[14], i;
+
+    if (!body->ready) return 0;
+    memset(s_vram, 0, sizeof s_vram);
+    if (!ct_parse(&ctx, body->tex.p, body->tex.n)) return 0;
+    for (i = 0; i < ctx.n; i++) vram_load(CT_E(&ctx, i), CT_L(&ctx, i));
+    body->bank.n = 0;                                  /* its sound bank: the VAB_CODE with a body */
+    for (i = 0; i < ctx.n && !body->bank.n; i++) {
+        static VabInfo vi;
+        if (vab_info(CT_E(&ctx, i), CT_L(&ctx, i), &vi) && vi.has_body && !buf_put(&body->bank, CT_E(&ctx, i), CT_L(&ctx, i)))
+            return 0;
+    }
+    for (i = 0; i < 14; i++) { tabs[i] = body->prims[i].p; lens[i] = body->prims[i].n; }
+    if (!page_bake(tabs, lens, 14, &body->page)) return 0;
     buf_free(&body->tex);
+    return 1;
+}
+
+/* The kit's hero prim tables, each once (two nodes may name one entry), and
+ * whether one of their textured prims draws from another page than the
+ * hero page. */
+static int kit_tabs(const Kit* k, uint8_t** tabs, uint32_t* lens, int* ntab, int* off)
+{
+    static TexPrim tp[DV_MAX_TPRIMS];
+    uint32_t i;
+    int j, m;
+    *ntab = *off = 0;
+    if (!k->ops.n || le32(k->ops.p + 12) != 14) return 0;
+    for (i = 0; i < 14; i++) {
+        uint32_t e = kit_node_ref(k, i, 0x68);
+        if (!e || e > k->nent) return 0;
+        for (j = 0; j < *ntab && tabs[j] != k->ent[e - 1]; j++) {}
+        if (j < *ntab) continue;
+        tabs[*ntab] = k->ent[e - 1];
+        lens[*ntab] = k->entlen[e - 1];
+        if ((m = tex_prims(tabs[*ntab], lens[*ntab], tp, DV_MAX_TPRIMS)) < 0) return 0;
+        for (j = 0; j < m; j++) {
+            PBox b;
+            prim_box(tabs[*ntab], &tp[j], &b);
+            if (b.tpage != DV_HERO_TPAGE) *off = 1;
+        }
+        (*ntab)++;
+    }
+    return 1;
+}
+
+/* A kit whose hero draws from another page than the hero page: its cache is
+ * from before kit_rehome (kit_load lets it go, the disc is read again). */
+static int kit_off_page(const Kit* k)
+{
+    uint8_t* tabs[14];
+    uint32_t lens[14];
+    int n, off;
+    return !kit_tabs(k, tabs, lens, &n, &off) || off;
+}
+
+/* A kit whose hero draws from another page than the hero page (of the 226
+ * action stages 12/1 and 12/4's, Gerome's area-12 look: every prim on page
+ * (576, 256), which only those stages load; 12/4's own hero page holds
+ * Anita's sheet): its parts pointed at a hero page baked from file 0's TIMs,
+ * the kit's only page (heroswap.py rehome). Before it the look was drawn
+ * from an empty page elsewhere: invisible (2026-11-30, the player's question
+ * "is Gerome (Old) selectable?"). 1 also when there is nothing to do. */
+static int kit_rehome(Kit* k, const uint8_t* f0, uint32_t l0)
+{
+    static Ct c0;
+    uint8_t* tabs[14];
+    uint32_t lens[14], i;
+    int n, off;
+    if (!kit_tabs(k, tabs, lens, &n, &off)) return 0;
+    if (!off) return 1;
+    memset(s_vram, 0, sizeof s_vram);
+    if (!ct_parse(&c0, f0, l0)) return 0;
+    for (i = 0; i < c0.n; i++) vram_load(CT_E(&c0, i), CT_L(&c0, i));
+    k->page.n = 0;
+    if (!page_bake(tabs, lens, n, &k->page)) return 0;
+    k->npage = 1;
+    fprintf(stderr, "%s: a hero drawn from another page: its parts baked into the hero page (%u bytes)\n",
+            DV_HS_PLUGIN, k->page.n);
     return 1;
 }
 
@@ -4610,7 +4719,7 @@ static const uint16_t kNameGlyphs[HERO_COUNT][16] = {
     {0x1d42, 0x1d43, 0x20c3, 0x2263, 0x2263, 0x1d43},                  /* Jeanne (4/1) */
     {0x2602, 0x25a3, 0x15c3, 0x1623, 0x1623, 0x15c3, 0x2004},     /* Phillip (Kadum): Phillip */
     {0x31a2, 0x15c3, 0x25a3, 0x20c3, 0x1d43, 0x1623},                  /* Mihael (area 10): Mihael */
-    {0x28e2, 0x1d43, 0x1c44, 0x1e83, 0x2e43, 0x1d43},                  /* Gerome (area 12): Gerome */
+    {0x28e2, 0x1d43, 0x1c44, 0x1e83, 0x2e43, 0x1d43},                  /* Gerome (Old): Gerome */
 };
 static const int kNameLen[HERO_COUNT] = {6, 5, 5, 7, 7, 6, 4, 6, 5, 12, 6, 8, 6, 7, 6, 6, 6, 7, 6, 6};
 
