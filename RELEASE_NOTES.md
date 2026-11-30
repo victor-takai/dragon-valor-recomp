@@ -10,12 +10,11 @@ Dragon Valor (PlayStation, USA) running natively on PC, statically recompiled wi
 
 No BIOS is needed. Controls are in `CONTROLS.md`.
 
-## New in 0.7.0
+## New in 0.8.0
 
-- Hero > Weapon: Old Clovis's long sword, for any hero or story character
-- Old Clovis's charged double slash hits with both cuts
-- Warp > Go now takes about 2 s with no GAME OVER, and keeps your Val, items and flags (with the Cheats package on)
-- Widescreen: the dialogue border reaches the screen edges in scenes with the blur, like the prologue's flashback and the dragon fight
+- Hero > Weapon: five more weapons, for any hero or story character: Lodonya's rapier, Skeleton's bone, Shalya's falchion, a red broadsword and the Thief Boss's axe
+- Play as > Gerome (Old), formerly "Gerome (area 12)", is now visible outside area 12; before, only his shadow showed
+- Hero > Weapon: "Anita's turquoise sword" is now "Gerome (Old)'s sword", the one he holds in area 12; a saved choice is kept
 
 ## Features
 
