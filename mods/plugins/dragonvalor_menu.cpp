@@ -97,7 +97,7 @@ const char* const kPlayAsValues[] = {"stage", "clovis", "arlen", "kodel", "felip
 /* 10, 11: a hero's other look (Mihael's green of area 10, Gerome's of 12/1..6),
  * with that area's kit: its hero's index, Moves locked */
 #define DV_PLAY_AS_DRAGONVALOR 12   /* the prologue's dragon slayer: plays Clovis's part (g_Hero.index 0) */
-#define DV_PLAY_AS_OLDCLOVIS 13     /* the grown Clovis of chapter 3; the bodies after it hold index 0 too */
+#define DV_PLAY_AS_OLDCLOVIS 13     /* Old Clovis of chapter 3; the bodies after it hold index 0 too */
 #define DV_KEY_WEAPON      "dv.heroswap.weapon"
 /* dragonvalor.heroswap's `weapon` option: index 0 = the hero's own, then the
  * weapon models (kWeapons in dragonvalor_heroswap.c). */
@@ -111,7 +111,7 @@ const char* const kWeaponValues[] = {"hero", "azos", "soul", "kadum", "igunis", 
 #define DV_KEY_MOVES       "dv.heroswap.moves"
 /* dragonvalor.heroswap's `moves` option: whose kit (moves, voice) the
  * characters from the Dragon Valor on wear; index 0 = the prologue Clovis's,
- * 1 = that with the grown Clovis's own moves (his boss slash on the charged
+ * 1 = that with Old Clovis's own moves (his boss slash on the charged
  * attack, his tired end after the special; the others move as Clovis
  * (Young)). Picking Old Clovis in Play as while Moves shows Clovis (Young)
  * shows Clovis (Old), and picking another character while it shows Clovis
@@ -199,7 +199,7 @@ const RecompRuntimeUiItem kItems[] = {
      RECOMP_RUNTIME_UI_CHOICE, 0, DV_WEAPON_CHOICES - 1, 1, kWeaponChoices, DV_WEAPON_CHOICES, nullptr},
     {DV_KEY_MOVES, "Hero", "Moves",
      "Whose moves and voice the characters from the Dragon Valor to Phillip (Kadum) have: Clovis (Young), "
-     "the prologue's, or a hero's. Clovis (Old) is the grown Clovis's own: Clovis (Young)'s with his boss "
+     "the prologue's, or a hero's. Clovis (Old) is Old Clovis's own: Clovis (Young)'s with his boss "
      "slash on the charged attack, his tired end after the special and his fire shot on L2 (the others move "
      "as Clovis (Young)). "
      "Anna and Anita suit Shalya, Fannah and Jeanne; they and Mihael "

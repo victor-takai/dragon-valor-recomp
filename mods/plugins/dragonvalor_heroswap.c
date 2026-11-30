@@ -182,7 +182,7 @@ static int game_hero(int h)
  * in 1/20 room 2's enemy group; Princess Jeanne in 4/1 room 1's scene;
  * Kodel in 3/1's opening scene, before Azos. (Mihael's in 11/4 looked the
  * same as Azos in play, the player: out.) The fifth (2026-11-25, the
- * player: "Clovis (Old)'s weapon on the other characters"): the grown
+ * player: "Clovis (Old)'s weapon on the other characters"): Old
  * Clovis's long sword, part 2 of 3/17 file 76's object 0 (his enemy group),
  * its texture in file 75. Its 54 prims of his sheet chain into one island
  * of 64 x 192 texels, taller than any hero page's free room, so it goes in
@@ -1120,7 +1120,7 @@ static int weapon_take(WKit* w, const uint8_t* f0, uint32_t l0, const uint8_t* f
  * `weapon` option is the hero's own (-1: its own part 2), and its sword
  * trail's colours (retrail; 2026-11-24, the player: "each model has its own
  * colour effect on the sword"): its own script's where it swings with a trail
- * (the grown Clovis, the skeleton, Raimun), Kadum's for Phillip (Kadum)
+ * (Old Clovis, the skeleton, Raimun), Kadum's for Phillip (Kadum)
  * (Mihael's, 8/1), the others chosen after their look; the fades a ninth of
  * each channel where its script gives none. */
 #define BODY_POR_BLANK (-3)
@@ -1153,7 +1153,7 @@ static const struct {
 } kBodies[BODY_COUNT] = {
     {0, 1, 80, 0, 80, 4, 0, BODY_ORDER_SWAP12, -1, {0x0060FF, 0x000A1C, 0x80FFFF, 0x0E1C1C}, {-1, -1, -1, -1, -1, -1, -1, -1}, {0}},                /* the Dragon Valor: 0/1's opening scene */
     {3, 17, 76, 0, 80, 3, 1, BODY_ORDER_SAME, -1, {0xFF0000, 0x1F0000, 0x00FF00, 0x001F00}, {16, 18, 17, 19, 17, 5, 20, 1}, {54, 57, 21, 22, 23, 24, 25},
-     {1, 1, 2, 480, 256, 1, 2, 2, 464, 384}},               /* the grown Clovis: 3/17's enemy group */
+     {1, 1, 2, 480, 256, 1, 2, 2, 464, 384}},               /* Old Clovis: 3/17's enemy group */
     {1, 5, 132, 0, BODY_POR_BLANK, 0, 0, BODY_ORDER_SWAP12, -1, {0xFFFFFF, 0x1C1C1C, 0xFFFFFF, 0x1C1C1C}, {DV_VOICE_MUTE, DV_VOICE_MUTE, DV_VOICE_MUTE, DV_VOICE_MUTE, DV_VOICE_KIT, DV_VOICE_KIT, DV_VOICE_KIT, DV_VOICE_KIT}, {0}},   /* a skeleton of chapter 1: no voice */
     {1, 20, 84, 0, 88, 3, 1, BODY_ORDER_ARMS, -1, {0x00BFBF, 0x001010, 0xFFFFFF, 0x1F1F1F}, {16, 18, 17, 19, -1, -1, -1, -1}, {0}},               /* Raimun, chapter 1's boss */
     {2, 25, 76, 0, 80, 4, 1, BODY_ORDER_SWAP12, -1, {0x1000C0, 0x010015, 0xC040FF, 0x15071C}, {17, 18, 17, 19, -1, -1, -1, -1}, {0}},             /* Lodonya, chapter 2's black knight */
@@ -1765,8 +1765,8 @@ static int s_resync;                       /* a save state was loaded: re-read t
 
 static int s_weapon = -1;                  /* chosen weapon model (kWeapons), -1 = the hero's own */
 static int s_moveset = -1;                 /* option `moves`: the hero (0..8) whose kit the bodies wear, -1 the prologue
-                                            * Clovis's, DV_MOVES_OLD that with the grown Clovis's own moves */
-#define DV_MOVES_OLD (-2)                   /* `moves` = "oldclovis", Clovis (Old): the prologue Clovis's kit, the grown
+                                            * Clovis's, DV_MOVES_OLD that with Old Clovis's own moves */
+#define DV_MOVES_OLD (-2)                   /* `moves` = "oldclovis", Clovis (Old): the prologue Clovis's kit, Old
                                             * Clovis's own moves in it (special_patch); the others as Clovis (Young) */
 static int s_swap_armed, s_swap_same;      /* the swap's kit is the armed one / the stage's own hero */
 static int s_swap_lite;                    /* ... in its lite variant (lite_of) */
@@ -2405,7 +2405,7 @@ static int weapon_islands(const PBox* b, int n, Isl* isl, int* owner, int tpage)
 /* One rect per prim box on page `tpage` (tools/heroswap.py weapon_boxes): a
  * box inside an earlier rect joins it, then a rect inside another joins that
  * one; boxes that only overlap stay apart, their shared texels copied twice.
- * For a weapon whose merged islands do not fit even the grown page (the grown
+ * For a weapon whose merged islands do not fit even the grown page (Old
  * Clovis's long sword: 54 prims chained into one island of 64 x 192 texels);
  * each prim still draws the same texels, from its own box. */
 static int weapon_boxes(const PBox* b, int n, Isl* isl, int* owner, int tpage)
@@ -2676,7 +2676,7 @@ static int move_texture(PageTim* pg, const uint8_t* body, const uint8_t* body_cl
         int ih = pg->ih;
         if (!pg_grow(pg)) return -2;
         if (!place_weapon(pg, body, body_clut, bx, n, isl, owner, nr, pu, pv, cfrom, cto, &nc)) {
-            /* the prims' boxes apart (weapon_boxes; the grown Clovis's long
+            /* the prims' boxes apart (weapon_boxes; Old Clovis's long
              * sword): only when the islands do not fit, so the weapons that
              * fit before are placed as before */
             nr = weapon_boxes(bx, n, isl, owner, src->tpage);
@@ -2930,8 +2930,8 @@ static void vram_load(const uint8_t* b, uint32_t len)
  * combo's end and the charged attack (SE 32 / 36), the strong attack (37)
  * and the jumps back (38): quiet_cries; the other attack SEs are silent. The
  * attack cry is the one the enemy has. A body whose script has a cry for its
- * strong attack (power 8 under the screen blur: the grown Clovis's 17) gives
- * it to SE 37; the others' 37 is silent. The grown Clovis jumps back with
+ * strong attack (power 8 under the screen blur: Old Clovis's 17) gives
+ * it to SE 37; the others' 37 is silent. Old Clovis jumps back with
  * the heroes' motion and his SE 5 (the player: "his jump sound"), so 38
  * takes it; the others' 38 is silent. DV_VOICE_MUTE is silent (the skeleton
  * has no voice: it says nothing, the player's pick; the enemy's hit on it
@@ -2984,7 +2984,7 @@ static const uint8_t kSilentVag[16] = {0, 1};
 
 /* Fewer cries (2026-11-24, the player: "the triple combo: keep the voice at
  * its end, the other attacks none; keep the jump, the hurt, the death", then
- * "the charged attack too", and for the grown Clovis "his special and his
+ * "the charged attack too", and for Old Clovis "his special and his
  * tiredness too"; the jumps back: his own SE, the others' none). All ten
  * kits (areas 0..9's hero scripts) have the same moves in the same
  * animations: the standing combo 46, 48, 50 (only 50, its third hit,
@@ -3021,7 +3021,7 @@ static int quiet_cries(uint8_t* s, uint32_t len)
     return 1;
 }
 
-/* The grown Clovis's tired end on the hero's strong attack (2026-11-24, the
+/* Old Clovis's tired end on the hero's strong attack (2026-11-24, the
  * player: "the boss's own moves, or parts", then "his tired voice"; decomp
  * heroswap.py `special`, whose SPECIAL_TEXT is the block's source). His
  * special is the Clovis kits' strong attack (hold attack, press jump, 5 HP):
@@ -3051,8 +3051,8 @@ static const uint32_t kSpecialBlock[64] = {
 
 /* A body's own weld lists in the kit (decomp heroswap.py body_welds,
  * dress): the hero's are left out (they name the hero's corners), so a body
- * had none and showed gaps between its parts (the player: a gap at the
- * grown Clovis's waist). Its lists name its parts by their place in the op's
+ * had none and showed gaps between its parts (the player: a gap at Old
+ * Clovis's waist). Its lists name its parts by their place in the op's
  * list and an offset in their prims (PackListRelocate), and its parts keep
  * their prims' layout: ops 31 right after op 3, naming the hero nodes that
  * take those parts, their list entries at the end of the kit (hero tail). */
@@ -3094,7 +3094,7 @@ static int kit_add_welds(Kit* k, const Body* b)
     return 1;
 }
 
-/* The grown Clovis's slash as the charged attack (2026-11-24, the player:
+/* Old Clovis's slash as the charged attack (2026-11-24, the player:
  * "the boss's moveset, or something like it"; as the combo's third hit,
  * whole, it read as "two hits", its first cut alone did not please, so "in
  * the charged attack"; decomp heroswap.py `slash`, whose SLASH_TEXT is the
@@ -3188,7 +3188,7 @@ static int slash_patch(uint8_t* s, uint32_t n)
     return 1;
 }
 
-/* The grown Clovis's energy shot (2026-11-25, the player: "and the fire
+/* Old Clovis's energy shot (2026-11-25, the player: "and the fire
  * attack?"; on L2, my proposal: "ok, let's try"; decomp heroswap.py
  * shot_moves / shot_install / shot_texture, whose SHOT_TEXT is the block's
  * source). As the boss (3/17 file 76 entry 60, L0310) he plays his anims 23
@@ -3234,7 +3234,7 @@ static int slash_patch(uint8_t* s, uint32_t n)
  * Its texture (his texture file's TIM at (480, 256)) moves into the hero
  * page (shot_texture; its 64 x 64 sprite makes the page's image grow, as far
  * as it reaches: the rows under it stay free for a weapon's CLUTs). The
- * shot's sound (the player: "the sound of the fireball as the grown Clovis
+ * shot's sound (the player: "the sound of the fireball as Old Clovis
  * lets it go"; the hero's magic charge, tried first, was not it): his bank's
  * SE 1 on the hero's SE 46 (revoice role 9, on SPU voice 22: the cry is on
  * 23). It adds 9 KB to file 0 and to sound slot 1: 1/9 and 8/1 fit with it
@@ -4134,7 +4134,7 @@ static void body_kits_refresh(void)
         fprintf(stderr, "%s: %s's moves not read yet (start disc %d once): the prologue Clovis's\n", DV_HS_PLUGIN,
                 kHeroNames[s_moveset], kKitSource[s_moveset][0] >= 7 ? 2 : 1);
     fprintf(stderr, "%s: %d bodies wear %s's moves%s\n", DV_HS_PLUGIN, n,
-            want >= 0 ? kHeroNames[want] : "the prologue Clovis", own ? " (Clovis (Old): the grown Clovis's own in his)" : "");
+            want >= 0 ? kHeroNames[want] : "the prologue Clovis", own ? " (Clovis (Old): Old Clovis's own in his)" : "");
 }
 
 /* --- reloads of the hero's texture ----------------------------------------
@@ -4534,7 +4534,7 @@ static const uint16_t kNameGlyphs[HERO_COUNT][16] = {
     {0x2822, 0x2263, 0x15c3, 0x1884, 0x20c3},                          /* Anita */
     /* Dragon Valor: the speaker line of 0/1's scene (file 80), 0x1800 a space */
     {0x2882, 0x1c44, 0x20c3, 0x2183, 0x1e83, 0x2263, 0x1800, 0x2823, 0x20c3, 0x1623, 0x1e83, 0x1c44},
-    {0x2862, 0x1623, 0x1e83, 0x20c4, 0x15c3, 0x1864},                  /* the grown Clovis: Clovis */
+    {0x2862, 0x1623, 0x1e83, 0x20c4, 0x15c3, 0x1864},                  /* Old Clovis: Clovis */
     {0x2262, 0x2203, 0x1d43, 0x1623, 0x1d43, 0x1884, 0x1e83, 0x2263},  /* a skeleton: Skeleton (the player, 2026-11-25) */
     {0x2642, 0x20c3, 0x15c3, 0x2e43, 0x1ca4, 0x2263},                  /* Raimun (1/20's speaker lines) */
     {0x2582, 0x1e83, 0x2123, 0x1e83, 0x2263, 0x2524, 0x20c3},          /* Lodonya (2/25) */
