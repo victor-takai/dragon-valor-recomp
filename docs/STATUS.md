@@ -136,6 +136,27 @@ the native 60 Hz version.
   2.0.0 manifest the same bytes as the repo's, the new menu text in the
   exe (the old "through a Game Over and Continue" gone), the release
   notes the same bytes, no `texture-packs/` folder.
+  **v0.8.0 was published on 2026-11-30** (pre-release; the Linux and
+  macOS zips within 4 KB of 0.7.0's, the Windows one 0.8 MB larger),
+  with PR #24 (Hero > Weapon: Lodonya's rapier, Skeleton's bone,
+  Shalya's falchion, a red broadsword and the Thief Boss's axe; Gerome
+  (Old) drawn outside area 12; the names "Gerome (Old)" and "Gerome
+  (Old)'s sword") and PR #23 ("Old Clovis" in the texts). PR #25 wrote
+  its notes and VERSION. Before the tag, a `workflow_dispatch` run with
+  `publish=false` on the release branch `d02d04d` built the four
+  platforms (12 min). Tag `v0.8.0` at `03df6a1`, the run took 7 min; the
+  release text was replaced with `RELEASE_NOTES.md`, as before. The
+  Windows exe is 1.2 MB larger mostly because the runner's MSYS2 SDL
+  went from 3.4.10 to 3.4.20 (linked statically; the
+  `overlay_toolchain/libwinpthread-1.dll` changed as well); the plugin
+  adds a few KB, as on Linux and macOS. With the SDL changed, the zip
+  was also started from a clean folder (`--no-launcher`, muted, window
+  hidden): disc 1 read, the heroswap log listing the twelve disc-1
+  weapons, 60 fps for 45 s. The Windows zip was checked as well:
+  `psx_game_version.txt` 0.8.0, the heroswap 2.0.0 manifest and the
+  release notes the same bytes as the repo's, the new names in the exe
+  and neither "Gerome (area 12)" nor "Anita's turquoise sword", no
+  `texture-packs/` folder.
 - **Widescreen** (2026-10-15): `dragonvalor.enhancement.widescreen`, off by
   default, experimental. Native-wide: the 384-pixel stage gains 128 real
   columns at 16:9 (288 at 21:9), the pause screen stays wide (mode-byte
